@@ -52,15 +52,26 @@ public struct ClipboardEntry: Codable, Equatable, Identifiable {
 
     public var id: UUID
     public var kind: Kind
-    public var text: String?          // .text
+    /// .text: the full text when it is small enough to keep inline (ClipboardLimits.inlineBytes).
+    /// nil for big texts, which live in their own file (`textFile`) so the history stays fast.
+    public var text: String?
     public var imageFile: String?     // .image: file name in the images folder
     public var filePaths: [String]?   // .files
     public var date: Date
     public var pinned: Bool
     public var sourceApp: String?
+    /// .text stored on disk: file name in the clipboard text folder (full, never truncated).
+    public var textFile: String?
+    /// .text stored on disk: the first ClipboardLimits.previewChars characters, for the list and search.
+    public var preview: String?
+    /// Size of the payload in bytes (UTF-8 text or PNG), for the total storage budget.
+    public var byteCount: Int?
+    /// Fingerprint of a text stored on disk, used to spot duplicates without reading the file.
+    public var digest: String?
 
     public init(id: UUID = UUID(), kind: Kind, text: String? = nil, imageFile: String? = nil,
-                filePaths: [String]? = nil, date: Date = Date(), pinned: Bool = false, sourceApp: String? = nil) {
+                filePaths: [String]? = nil, date: Date = Date(), pinned: Bool = false, sourceApp: String? = nil,
+                textFile: String? = nil, preview: String? = nil, byteCount: Int? = nil, digest: String? = nil) {
         self.id = id
         self.kind = kind
         self.text = text
@@ -69,12 +80,28 @@ public struct ClipboardEntry: Codable, Equatable, Identifiable {
         self.date = date
         self.pinned = pinned
         self.sourceApp = sourceApp
+        self.textFile = textFile
+        self.preview = preview
+        self.byteCount = byteCount
+        self.digest = digest
+    }
+
+    /// Text that is always in memory: the full text when inline, otherwise its preview.
+    public var displayText: String { text ?? preview ?? "" }
+
+    /// True when the full text lives in a file (so `text` is nil and `preview` is a prefix).
+    public var isStoredOnDisk: Bool { textFile != nil }
+
+    /// Bytes this entry counts against the storage budget.
+    public var storedBytes: Int {
+        if let b = byteCount { return b }
+        return (text?.utf8.count ?? 0) + (filePaths ?? []).reduce(0) { $0 + $1.utf8.count }
     }
 
     public var title: String {
         switch kind {
         case .text:
-            let t = (text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            let t = displayText.trimmingCharacters(in: .whitespacesAndNewlines)
             let firstLine = t.split(whereSeparator: \.isNewline).first.map(String.init) ?? t
             return firstLine.count > 120 ? String(firstLine.prefix(120)) + "…" : firstLine
         case .image: return "Image"
@@ -86,7 +113,16 @@ public struct ClipboardEntry: Codable, Equatable, Identifiable {
 
     /// Same content (ignores date/pin), used to de-duplicate.
     public func sameContent(as o: ClipboardEntry) -> Bool {
-        kind == o.kind && text == o.text && filePaths == o.filePaths && (kind != .image || imageFile == o.imageFile)
+        guard kind == o.kind else { return false }
+        switch kind {
+        case .text:
+            if isStoredOnDisk || o.isStoredOnDisk {
+                return isStoredOnDisk && o.isStoredOnDisk && digest == o.digest && byteCount == o.byteCount
+            }
+            return text == o.text
+        case .files: return filePaths == o.filePaths
+        case .image: return imageFile == o.imageFile
+        }
     }
 }
 
@@ -94,24 +130,47 @@ public struct ClipboardHistory: Codable, Equatable {
     public private(set) var entries: [ClipboardEntry] = []
     public var maxEntries: Int
     public var retentionDays: Int
+    /// Total bytes the unpinned history may use (texts + images); the oldest go first.
+    public var totalBudgetBytes: Int64
 
-    public init(maxEntries: Int = 300, retentionDays: Int = 30) {
+    public init(maxEntries: Int = ClipboardLimits.standard.maxEntries, retentionDays: Int = 30,
+                totalBudgetBytes: Int64 = ClipboardLimits.standard.totalBudgetBytes) {
         self.maxEntries = maxEntries
         self.retentionDays = retentionDays
+        self.totalBudgetBytes = totalBudgetBytes
     }
 
+    private enum CodingKeys: String, CodingKey { case entries, maxEntries, retentionDays, totalBudgetBytes }
+
+    // Histories saved by Swoop 0.2.5 and earlier have no budget field.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        entries = try c.decodeIfPresent([ClipboardEntry].self, forKey: .entries) ?? []
+        maxEntries = try c.decodeIfPresent(Int.self, forKey: .maxEntries) ?? ClipboardLimits.standard.maxEntries
+        retentionDays = try c.decodeIfPresent(Int.self, forKey: .retentionDays) ?? 30
+        totalBudgetBytes = try c.decodeIfPresent(Int64.self, forKey: .totalBudgetBytes) ?? ClipboardLimits.standard.totalBudgetBytes
+    }
+
+    /// Bytes used by the whole history (pinned included).
+    public var storedBytes: Int64 { entries.reduce(Int64(0)) { $0 + Int64($1.storedBytes) } }
+
     /// Adds to the top. A duplicate moves to the top (keeping its pin). Returns entries
-    /// that were dropped (so their image files can be deleted).
+    /// that were dropped (so their image / text files can be deleted).
     @discardableResult
     public mutating func add(_ e: ClipboardEntry, now: Date = Date()) -> [ClipboardEntry] {
         var entry = e
+        var dropped: [ClipboardEntry] = []
         if let i = entries.firstIndex(where: { $0.sameContent(as: e) }) {
             entry.pinned = entries[i].pinned
             entry.id = entries[i].id
-            entries.remove(at: i)
+            let old = entries.remove(at: i)
+            // The new entry has its own copy on disk; the old file is no longer needed.
+            if (old.textFile != nil && old.textFile != entry.textFile) || (old.imageFile != nil && old.imageFile != entry.imageFile) {
+                dropped.append(old)
+            }
         }
         entries.insert(entry, at: 0)
-        return prune(now: now)
+        return dropped + prune(now: now)
     }
 
     @discardableResult
@@ -125,6 +184,13 @@ public struct ClipboardHistory: Codable, Equatable {
         }
         while entries.filter({ !$0.pinned }).count > maxEntries, let i = entries.lastIndex(where: { !$0.pinned }) {
             dropped.append(entries.remove(at: i))
+        }
+        // Storage budget: drop the oldest unpinned entries, but never the newest one.
+        var total = storedBytes
+        while total > totalBudgetBytes, let i = entries.lastIndex(where: { !$0.pinned }), i > 0 {
+            let e = entries.remove(at: i)
+            total -= Int64(e.storedBytes)
+            dropped.append(e)
         }
         return dropped
     }
@@ -146,13 +212,36 @@ public struct ClipboardHistory: Codable, Equatable {
         return dropped
     }
 
+    /// Moves inline texts bigger than `limits.inlineBytes` (saved by older versions) into files.
+    /// Returns how many entries moved.
+    @discardableResult
+    public mutating func externalizeLargeTexts(limits: ClipboardLimits, store: ClipboardTextStore) -> Int {
+        var moved = 0
+        for i in entries.indices where entries[i].kind == .text && entries[i].textFile == nil {
+            guard let t = entries[i].text, t.utf8.count > limits.inlineBytes else { continue }
+            if let e = ClipboardIngest.textEntry(t, sourceApp: entries[i].sourceApp, date: entries[i].date,
+                                                 limits: limits, store: store) {
+                var copy = e
+                copy.id = entries[i].id
+                copy.pinned = entries[i].pinned
+                entries[i] = copy
+                moved += 1
+            }
+        }
+        return moved
+    }
+
+    /// Every text file the history still refers to (anything else in the folder is stale).
+    public var referencedTextFiles: Set<String> { Set(entries.compactMap { $0.textFile }) }
+
     /// Pinned first, then newest; filtered by fuzzy match on the text / file names.
+    /// Big texts are matched on their preview (the first ClipboardLimits.previewChars characters).
     public func search(_ query: String) -> [ClipboardEntry] {
         let sorted = entries.filter { $0.pinned } + entries.filter { !$0.pinned }
         let q = query.trimmingCharacters(in: .whitespaces)
         if q.isEmpty { return sorted }
         return sorted.filter { e in
-            let hay = e.kind == .files ? (e.filePaths ?? []).joined(separator: " ") : (e.text ?? e.title)
+            let hay = e.kind == .files ? (e.filePaths ?? []).joined(separator: " ") : (e.kind == .text ? e.displayText : e.title)
             return hay.localizedCaseInsensitiveContains(q) || FuzzyMatcher.match(q, in: String(hay.prefix(200))) != nil
         }
     }

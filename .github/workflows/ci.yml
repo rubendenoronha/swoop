@@ -38,7 +38,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SWOOP_VERSION: "0.2.5"
+  SWOOP_VERSION: "0.2.6"
 
 jobs:
   core-linux:
@@ -196,7 +196,8 @@ jobs:
           MINOS="$(otool -l dist/Swoop.app/Contents/MacOS/Swoop | awk '/LC_BUILD_VERSION/{f=1} f&&/minos/{print $2; exit}')"
           echo "minos: $MINOS"
           [[ "$MINOS" == "13.0" ]] || { echo "minimum macOS is not 13.0"; exit 1; }
-          plutil -p dist/Swoop.app/Contents/Info.plist
+          # Never print the baked-in Google OAuth client (GitHub push protection blocks the ci-logs push).
+          plutil -p dist/Swoop.app/Contents/Info.plist | sed -E 's/("SwoopGoogleClient(ID|Secret)" => ")[^"]+"/\1[redacted]"/'
           test -f dist/Swoop.app/Contents/Resources/AppIcon.icns
           echo; echo "==> Swoop Shield"
           SYSX=dist/Swoop.app/Contents/Library/SystemExtensions/com.swoopkey.swoop.shield.systemextension

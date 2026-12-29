@@ -6,7 +6,7 @@
 #
 #   ./scripts/build-app.sh            # this Mac's architecture, ad-hoc signed
 #   UNIVERSAL=1 ./scripts/build-app.sh
-#   open dist/Swoop-0.2.5.dmg
+#   open dist/Swoop-0.2.6.dmg
 #
 # Swoop Shield adds to the bundle:
 #   Contents/MacOS/swoop-resolver                                  local DNS fallback daemon
@@ -20,7 +20,7 @@
 # local-resolver / profile / browser modes.
 #
 # Environment:
-#   SWOOP_VERSION=0.2.5     CFBundleShortVersionString and DMG name
+#   SWOOP_VERSION=0.2.6     CFBundleShortVersionString and DMG name
 #   UNIVERSAL=1             arm64 + x86_64 (lipo); CI always builds universal
 #   SIGN_IDENTITY=-         "-" = ad-hoc (default). Releases: "Developer ID Application: <name> (<team>)"
 #   NOTARY_PROFILE=         `xcrun notarytool store-credentials` profile: notarise + staple app and DMG
@@ -44,7 +44,7 @@ for tool in swift codesign hdiutil plutil ditto; do
   command -v "$tool" >/dev/null 2>&1 || die "$tool not found. Install the Command Line Tools: xcode-select --install"
 done
 
-VERSION="${SWOOP_VERSION:-0.2.5}"
+VERSION="${SWOOP_VERSION:-0.2.6}"
 UNIVERSAL="${UNIVERSAL:-0}"
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"
 NOTARY_PROFILE="${NOTARY_PROFILE:-}"
@@ -150,6 +150,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>LSUIElement</key><true/>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSSupportsAutomaticTermination</key><false/>
+  <key>NSSupportsSuddenTermination</key><false/>
   <key>NSAppleEventsUsageDescription</key><string>Swoop uses System Events and Finder for commands you run: toggling dark mode, emptying the Trash, restarting, and managing login items.</string>
   <key>NSHumanReadableCopyright</key><string>© 2026 DE NORONHA LTD. MIT Licence. swoopkey.com</string>
   <key>SwoopGoogleClientID</key><string>$(xml_escape "$GOOGLE_CLIENT_ID")</string>
