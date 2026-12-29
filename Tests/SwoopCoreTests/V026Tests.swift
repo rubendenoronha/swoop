@@ -105,7 +105,7 @@ final class ClipboardFullTextTests: XCTestCase {
 
     func testRoundTripKeepsNewFields() throws {
         var h = ClipboardHistory()
-        h.add(ClipboardIngest.textEntry(longText(20_000, tail: "q"), sourceApp: "Safari", store: store)!)
+        h.add(ClipboardIngest.textEntry(longText(20_000, tail: "q"), sourceApp: "Safari", date: Date(timeIntervalSince1970: 1_800_000_000), store: store)!, now: Date(timeIntervalSince1970: 1_800_000_000))
         let e = JSONEncoder(); e.dateEncodingStrategy = .iso8601
         let d = JSONDecoder(); d.dateDecodingStrategy = .iso8601
         let back = try d.decode(ClipboardHistory.self, from: e.encode(h))

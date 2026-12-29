@@ -19,7 +19,7 @@ leaves the machine, and Shield sends no telemetry.
  filter lists → │ ShieldListManager: download → verify → compile │
  (maintainers)  │   shield.swsh (DNS index) · Safari JSON · DNR   │
                 │ ShieldController: modes, pauses, allowlist,     │
-                │   stats, launcher commands, menu bar counter    │
+                │   stats, launcher commands                      │
                 └──────┬───────────────┬───────────────┬─────────┘
                XPC     │       files   │       App Group│
      ┌─────────────────▼──┐  ┌─────────▼────────┐  ┌────▼──────────────────────┐
@@ -187,13 +187,13 @@ snapshots by hash, but no signing key or manifest is published yet (see *Not don
   (searchable, local only, 1 h / 24 h / 7 days, right-click to allow or block), Filter Lists
   (toggles, licences, rule counts, errors, Update), My Rules (allowlist and custom rules in
   Adblock/hosts syntax with per-line validation), Browsers (setup) and Advanced (block response,
-  CNAME settings, encrypted DNS, Private Relay, upstream, menu bar counter, reset, uninstall
+  CNAME settings, encrypted DNS, Private Relay, upstream, reset, uninstall
   extension).
 - **Launcher commands** (each can get a hotkey in Settings › Hotkeys › Shield): Toggle Swoop Shield,
   Pause Ads for 5 Minutes, Pause Ads for 1 Hour, Resume Ad Blocking, Allow This Site (reads the
   front tab's URL from Safari and Chromium browsers and asks for Firefox), Pause Ads on This Site
   for 1 Hour, Block a Domain, Shield Stats, Open Swoop Shield, Update Filter Lists.
-- **Menu bar:** `⛨ 1.2k` (blocked today; `⏸` while paused), plus Shield items in the menu.
+- **Menu bar:** no counter since 0.2.6. With the optional Swoop menu bar icon on (Settings › General), its menu has Pause / Resume and Shield settings.
 
 ## Apple Developer account setup
 
