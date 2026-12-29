@@ -21,6 +21,21 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         case .about: return "About"
         }
     }
+    var subtitle: String {
+        switch self {
+        case .general: return "Hotkey, background and search."
+        case .hotkeys: return "Give any command its own shortcut."
+        case .clipboard: return "Everything you copy, kept in full on this Mac."
+        case .snippets: return "Type a keyword, get the full text."
+        case .quicklinks: return "Search any site straight from Swoop."
+        case .cleaner: return "How Swoop removes files and when it cleans."
+        case .shield: return "Block ads and trackers in every app."
+        case .cloud: return "Google Drive and iCloud Drive."
+        case .permissions: return "What Swoop can see and do."
+        case .about: return "Free and open source."
+        }
+    }
+
     var symbol: String {
         switch self {
         case .general: return "gearshape"
@@ -53,13 +68,20 @@ enum SettingsWindow {
         w.makeKeyAndOrderFront(nil)
     }
 
+    static let defaultSize = NSSize(width: 820, height: 580)
+    private static let windowDelegate = CompactWindowDelegate(defaultSize: defaultSize)
+
     private static func make() -> NSWindow {
-        let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 820, height: 600),
+        let w = NSWindow(contentRect: NSRect(origin: .zero, size: defaultSize),
                          styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
         w.title = "Swoop Settings"
         w.isReleasedWhenClosed = false
+        w.collectionBehavior = [.fullScreenNone, .managed]
+        w.delegate = windowDelegate
         w.contentView = NSHostingView(rootView: SettingsRoot(state: state))
         w.center()
+        w.setFrameAutosaveName("SwoopSettingsWindow")
+        CompactWindowDelegate.clamp(w, defaultSize: defaultSize)
         window = w
         return w
     }
@@ -76,7 +98,11 @@ struct SettingsRoot: View {
             .listStyle(.sidebar)
             .navigationSplitViewColumnWidth(min: 170, ideal: 180)
         } detail: {
-            Group {
+            VStack(alignment: .leading, spacing: 0) {
+                if state.tab != .about {
+                    PageHeader(title: state.tab.title, subtitle: state.tab.subtitle).padding(.bottom, -6)
+                }
+                Group {
                 switch state.tab {
                 case .general: GeneralSettings()
                 case .hotkeys: HotkeySettings()
@@ -89,10 +115,13 @@ struct SettingsRoot: View {
                 case .permissions: PermissionSettings()
                 case .about: AboutSettings()
                 }
+                }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .tint(state.tab == .shield ? Theme.twilight : Theme.dusk)
         }
-        .frame(minWidth: 760, minHeight: 520)
+        .tint(Theme.dusk)
+        .frame(minWidth: 720, minHeight: 480)
     }
 }
 
@@ -100,29 +129,31 @@ struct SettingsRoot: View {
 
 struct GeneralSettings: View {
     @ObservedObject private var prefs = Prefs.shared
-    @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
-    @State private var loginError: String?
+    @ObservedObject private var keeper = BackgroundKeeper.shared
 
     var body: some View {
         Form {
+            Section("Background") {
+                StatusRow(title: "Running in background", value: keeper.health.runningText,
+                          ok: keeper.health.launcherHotkeyRegistered)
+                StatusRow(title: "Open at login", value: keeper.health.openAtLoginText,
+                          ok: !prefs.openAtLogin || keeper.health.loginItem == .enabled) {
+                    if prefs.openAtLogin && keeper.health.loginItem == .requiresApproval {
+                        Button("Open Login Items") { keeper.openLoginItemsSettings() }.buttonStyle(.secondary)
+                    } else if !keeper.health.launcherHotkeyRegistered {
+                        Button("Fix") { HotKeyCenter.shared.reload(); keeper.check() }.buttonStyle(.secondary)
+                    }
+                }
+                Toggle("Open Swoop at login", isOn: $prefs.openAtLogin)
+                Toggle("Show Swoop in the menu bar", isOn: $prefs.showMenuBarIcon)
+                Text("Swoop has no Dock icon. Press your hotkey, or open Swoop again from Finder, Launchpad or Spotlight, to bring it up.")
+                    .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
             Section("Open Swoop") {
                 LabeledContent("Hotkey") { HotkeyRecorder(actionID: HotKeyCenter.launcherID, title: "Open Swoop", allowsClear: false) }
                 Text("Any combination works, including ⌘Space (turn off Spotlight's shortcut first: System Settings › Keyboard › Keyboard Shortcuts… › Spotlight), or a double-tapped modifier such as ⌥⌥.")
                     .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
                 Button("Open Keyboard Shortcuts Settings") { Permissions.openKeyboardShortcuts() }
-            }
-            Section("Startup") {
-                Toggle("Launch Swoop at login", isOn: Binding(get: { launchAtLogin }, set: { on in
-                    do {
-                        if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
-                        loginError = nil
-                    } catch { loginError = error.localizedDescription }
-                    launchAtLogin = SMAppService.mainApp.status == .enabled
-                }))
-                if let e = loginError { Text(e).font(.caption).foregroundColor(.orange) }
-                if SMAppService.mainApp.status == .requiresApproval {
-                    Text("Approve Swoop in System Settings › General › Login Items.").font(.caption).foregroundColor(.orange)
-                }
             }
             Section("Search") {
                 Picker("Web search fallback", selection: $prefs.searchEngine) {
@@ -147,10 +178,6 @@ struct GeneralSettings: View {
                     .font(.caption).foregroundColor(.secondary)
                 Button("Reload Scripts") { ScriptCommands.shared.reload() }
             }
-            Section("Menu bar") {
-                Toggle("Show CPU and memory in the menu bar", isOn: $prefs.menuBarShowsStats)
-                    .onChange(of: prefs.menuBarShowsStats) { _ in MenuBarMonitor.shared.refreshVisibility() }
-            }
             Section("Privacy") {
                 Toggle("Send an anonymous daily ping so we can count active users", isOn: $prefs.anonymousDailyPing)
                 Text("Once a day Swoop fetches one tiny public file from GitHub, with no ID, no personal data and nothing about how you use your Mac, so we can count how many people use it. Turn it off any time.")
@@ -162,6 +189,30 @@ struct GeneralSettings: View {
                 Button("Show Welcome Again") { Onboarding.show() }
             }
         }.formStyle(.grouped)
+    }
+}
+
+/// A label, a value with a coloured dot, and an optional action.
+struct StatusRow<Trailing: View>: View {
+    let title: String
+    let value: String
+    let ok: Bool
+    @ViewBuilder var trailing: Trailing
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Text(title)
+            Spacer()
+            Circle().fill(ok ? Color.green : Color.orange).frame(width: 7, height: 7)
+            Text(value).foregroundColor(.secondary).lineLimit(1)
+            trailing
+        }
+    }
+}
+
+extension StatusRow where Trailing == EmptyView {
+    init(title: String, value: String, ok: Bool) {
+        self.title = title; self.value = value; self.ok = ok; self.trailing = EmptyView()
     }
 }
 
@@ -220,8 +271,13 @@ struct ClipboardSettings: View {
                 Picker("Keep items for", selection: $prefs.clipboardRetentionDays) {
                     Text("1 day").tag(1); Text("7 days").tag(7); Text("30 days").tag(30); Text("90 days").tag(90); Text("Forever").tag(0)
                 }
+                Picker("Keep up to", selection: $prefs.clipboardMaxItems) {
+                    ForEach(ClipboardLimits.entryChoices, id: \.self) { Text("\($0) items").tag($0) }
+                }
                 LabeledContent("Open history") { HotkeyRecorder(actionID: "command.clipboard-history", title: "Clipboard History") }
-                LabeledContent("Stored") { Text("\(ClipboardManager.shared.count) items, on this Mac only") }
+                LabeledContent("Stored") { Text("\(ClipboardManager.shared.count) items · \(Bytes.format(ClipboardManager.shared.storedBytes)), on this Mac only") }
+                Text("Long copies are kept in full, up to \(Bytes.format(Int64(ClipboardLimits.standard.maxItemBytes))) each. The list shows a preview; pasting always uses the whole text. History uses at most \(Bytes.format(ClipboardLimits.standard.totalBudgetBytes)); pinned items are never dropped.")
+                    .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
                 Button("Clear History (keeps pinned)") {
                     if Actions.confirm("Clear clipboard history?", "Pinned items are kept.", ok: "Clear", destructive: true) { ClipboardManager.shared.clearAll() }
                 }
@@ -455,7 +511,7 @@ struct AboutSettings: View {
     var body: some View {
         VStack(spacing: 10) {
             Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 96, height: 96)
-            Text("Swoop").font(.largeTitle.weight(.semibold))
+            Text("swoop").font(Theme.wordmark(40)).foregroundColor(Theme.dusk)
             Text("Version \(version)").foregroundColor(.secondary)
             Text("A free, open-source launcher and Mac cleaner. No accounts, no upsells, no tracking: just one anonymous daily ping you can switch off in Settings.")
                 .multilineTextAlignment(.center).frame(maxWidth: 420)

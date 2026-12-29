@@ -16,8 +16,8 @@ public struct ClipboardLimits: Equatable {
     /// Bytes the whole history may use on disk (text + images). The oldest unpinned go first.
     public var totalBudgetBytes: Int64
 
-    public init(maxItemBytes: Int = 10 * 1024 * 1024, inlineBytes: Int = 8 * 1024, previewChars: Int = 2_000,
-                maxEntries: Int = 1_000, totalBudgetBytes: Int64 = 200 * 1024 * 1024) {
+    public init(maxItemBytes: Int = 10_000_000, inlineBytes: Int = 8 * 1024, previewChars: Int = 2_000,
+                maxEntries: Int = 1_000, totalBudgetBytes: Int64 = 200_000_000) {
         self.maxItemBytes = maxItemBytes
         self.inlineBytes = inlineBytes
         self.previewChars = previewChars

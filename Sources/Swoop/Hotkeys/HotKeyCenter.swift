@@ -21,11 +21,25 @@ final class HotKeyCenter: ObservableObject {
     private var suspended = false
     private var detectors: [(id: String, detector: DoubleTapDetector)] = []
     private var flagMonitors: [Any] = []
+    /// Action ids whose hotkey is live right now.
+    private(set) var registeredIDs: Set<String> = []
+    private(set) var lastReload = Date.distantPast
 
     private init() {}
 
+    /// The Open Swoop hotkey works right now (a registered combo, or a double-tap monitor
+    /// that can see keys, which needs Accessibility).
+    var launcherRegistered: Bool {
+        guard registeredIDs.contains(HotKeyCenter.launcherID) else { return false }
+        if case .doubleTap? = Prefs.shared.trigger(for: HotKeyCenter.launcherID) { return Permissions.accessibility && !flagMonitors.isEmpty }
+        return true
+    }
+
+    var launcherFailure: String? { failures[HotKeyCenter.launcherID] }
+
     func reload() {
         unregisterAll()
+        lastReload = Date()
         guard !suspended else { return }
         installHandler()
         var fails: [String: String] = [:]
@@ -35,9 +49,10 @@ final class HotKeyCenter: ObservableObject {
             guard let trigger = Prefs.shared.trigger(for: id) else { continue }
             switch trigger {
             case .combo(let s):
-                if let err = register(s, id: id) { fails[id] = err }
+                if let err = register(s, id: id) { fails[id] = err } else { registeredIDs.insert(id) }
             case .doubleTap(let m):
                 detectors.append((id, DoubleTapDetector(modifier: m)))
+                registeredIDs.insert(id)
             }
         }
         if !detectors.isEmpty { startFlagMonitors() }
@@ -74,6 +89,7 @@ final class HotKeyCenter: ObservableObject {
         for r in refs { UnregisterEventHotKey(r) }
         refs.removeAll()
         idByNumber.removeAll()
+        registeredIDs.removeAll()
         detectors.removeAll()
         for m in flagMonitors { NSEvent.removeMonitor(m) }
         flagMonitors.removeAll()

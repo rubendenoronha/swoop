@@ -229,19 +229,64 @@ struct ResultRow: View {
 
 struct PreviewPane: View {
     let item: LauncherItem
+    @State private var full: String?
+    @State private var loadedFor: String?
+
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 10) {
-                if let p = item.previewImage, let img = NSImage(contentsOfFile: p) {
-                    Image(nsImage: img).resizable().aspectRatio(contentMode: .fit).cornerRadius(6)
-                }
-                if let t = item.preview {
-                    Text(t).font(.system(size: 12, design: .monospaced)).textSelection(.enabled)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
+        VStack(alignment: .leading, spacing: 0) {
+            if let p = item.previewImage, let img = NSImage(contentsOfFile: p) {
+                Image(nsImage: img).resizable().aspectRatio(contentMode: .fit).cornerRadius(6).padding(12)
+                Spacer(minLength: 0)
+            } else if let t = item.preview {
+                // Native text view: handles megabytes of text without slowing the launcher.
+                LongTextView(text: (loadedFor == item.id ? full : nil) ?? t)
             }
-            .padding(12)
+            if let n = item.previewNote {
+                Divider().opacity(0.5)
+                Text(n).font(.system(size: 10.5)).foregroundColor(.secondary).padding(.horizontal, 12).padding(.vertical, 6)
+            }
         }
+        .onAppear(perform: load)
+        .onChange(of: item.id) { _ in load() }
+    }
+
+    private func load() {
+        guard let f = item.previewFullText else { full = nil; loadedFor = nil; return }
+        let id = item.id
+        DispatchQueue.global(qos: .userInitiated).async {
+            let t = f()
+            DispatchQueue.main.async { full = t; loadedFor = id }
+        }
+    }
+}
+
+/// Read-only, selectable, scrolling text (NSTextView) for long previews.
+struct LongTextView: NSViewRepresentable {
+    let text: String
+
+    func makeNSView(context: Context) -> NSScrollView {
+        let scroll = NSTextView.scrollableTextView()
+        scroll.drawsBackground = false
+        scroll.hasVerticalScroller = true
+        scroll.autohidesScrollers = true
+        if let tv = scroll.documentView as? NSTextView {
+            tv.isEditable = false
+            tv.isSelectable = true
+            tv.drawsBackground = false
+            tv.textContainerInset = NSSize(width: 8, height: 10)
+            tv.font = .monospacedSystemFont(ofSize: 12, weight: .regular)
+            tv.textColor = .labelColor
+            tv.string = text
+        }
+        return scroll
+    }
+
+    func updateNSView(_ scroll: NSScrollView, context: Context) {
+        guard let tv = scroll.documentView as? NSTextView, tv.string.utf16.count != text.utf16.count || tv.string != text else { return }
+        tv.string = text
+        tv.font = .monospacedSystemFont(ofSize: 12, weight: .regular)
+        tv.textColor = .labelColor
+        tv.scroll(.zero)
     }
 }
 

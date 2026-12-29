@@ -34,7 +34,7 @@ final class ClipboardFullTextTests: XCTestCase {
     }
 
     func testTenMegabyteTextIsKept() {
-        let s = longText(10 * 1024 * 1024 - 200, tail: "end")
+        let s = longText(ClipboardLimits.standard.maxItemBytes - 200, tail: "end")
         XCTAssertLessThanOrEqual(s.utf8.count, ClipboardLimits.standard.maxItemBytes)
         let e = ClipboardIngest.textEntry(s, sourceApp: nil, store: store)
         XCTAssertNotNil(e)

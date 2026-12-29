@@ -4,31 +4,50 @@ import ShieldCore
 import SwoopCore
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        // No Dock icon. Set before anything can show a window so Swoop never flashes in the Dock.
+        NSApp.setActivationPolicy(.accessory)
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
-        NSApp.setActivationPolicy(.accessory)   // no Dock icon; Swoop lives in the menu bar
+        let atLogin = BackgroundKeeper.launchedAtLogin
+        NSApp.setActivationPolicy(.accessory)
+        // Hotkeys first, before any window: launched hidden at login they must still work.
+        HotKeyCenter.shared.reload()
         NSApp.mainMenu = makeMainMenu()
         ScriptCommands.shared.installExampleIfEmpty()
-        ScriptCommands.shared.reload()          // also registers hotkeys
-        HotKeyCenter.shared.reload()
+        ScriptCommands.shared.reload()          // also re-registers hotkeys (script bindings)
+        BackgroundKeeper.shared.start()         // open at login, no app nap, re-register after wake
         ClipboardManager.shared.start()
         SnippetEngine.shared.refresh()
-        MenuBarMonitor.shared.start()
+        MenuBarMonitor.shared.start()           // only if "Show Swoop in the menu bar" is on
         CleanupScheduler.shared.start()
         ShieldController.shared.start()
         ActiveUserPingService.shared.start()
         DispatchQueue.global(qos: .utility).async { _ = Providers.scanApps() }
         if !Prefs.shared.onboardingDone {
             Onboarding.show()
+        } else if !atLogin {
+            // Opened by hand (Finder, Launchpad, Spotlight): show something, since there is
+            // no Dock icon and usually no menu bar icon.
+            DispatchQueue.main.async { LauncherController.shared.show(mode: .root) }
         }
     }
 
-    /// Opening Swoop again from Finder/Spotlight shows the launcher.
+    /// Opening Swoop again while it runs (Finder, Launchpad, Spotlight, `open -a Swoop`)
+    /// shows the launcher: the way back in when there's no Dock or menu bar icon.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        LauncherController.shared.show(mode: .root)
+        if !Prefs.shared.onboardingDone { Onboarding.show() } else { LauncherController.shared.show(mode: .root) }
+        BackgroundKeeper.shared.scheduleCheck(reloadHotkeys: !HotKeyCenter.shared.launcherRegistered)
         return false
     }
 
+    /// Closing the last window never quits Swoop: it keeps running for its hotkey.
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+
+    func applicationDidBecomeActive(_ notification: Notification) {
+        if !HotKeyCenter.shared.launcherRegistered { BackgroundKeeper.shared.scheduleCheck(reloadHotkeys: true) }
+    }
 
     /// Accessory apps still need an Edit menu for ⌘C/⌘V/⌘A in text fields.
     private func makeMainMenu() -> NSMenu {

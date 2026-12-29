@@ -32,6 +32,11 @@ struct LauncherItem: Identifiable {
     /// Extra content shown in the detail pane (clipboard preview, script output…).
     var preview: String? = nil
     var previewImage: String? = nil
+    /// Loads the complete text for the detail pane when `preview` is only its beginning
+    /// (big clipboard entries stored on disk).
+    var previewFullText: (() -> String?)? = nil
+    /// Small caption under the preview ("12,345 bytes · full text kept").
+    var previewNote: String? = nil
 }
 
 final class LauncherModel: ObservableObject {

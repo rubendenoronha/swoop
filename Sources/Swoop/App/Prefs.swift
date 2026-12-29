@@ -30,9 +30,18 @@ final class Prefs: ObservableObject {
     @Published var enabledJunkRules: [String] { didSet { d.set(enabledJunkRules, forKey: "enabledJunkRules") } }
     @Published var schedule: CleanupSchedule { didSet { JSONStore.save(schedule, to: "schedule.json"); CleanupScheduler.shared.reschedule() } }
 
-    // MARK: Menu bar
-    @Published var showMenuBarMonitor: Bool { didSet { d.set(showMenuBarMonitor, forKey: "showMenuBarMonitor"); MenuBarMonitor.shared.refreshVisibility() } }
-    @Published var menuBarShowsStats: Bool { didSet { d.set(menuBarShowsStats, forKey: "menuBarShowsStats") } }
+    // MARK: Menu bar and background
+    /// Off by default (0.2.6): no status item at all. On: the Swoop icon only, no stats.
+    @Published var showMenuBarIcon: Bool { didSet { d.set(showMenuBarIcon, forKey: "showMenuBarIcon"); MenuBarMonitor.shared.refreshVisibility() } }
+    /// Open Swoop at login (SMAppService), checked again on every launch by BackgroundKeeper.
+    @Published var openAtLogin: Bool {
+        didSet { d.set(openAtLogin, forKey: "openAtLogin"); if !quietLogin { BackgroundKeeper.shared.applyLoginItem(userInitiated: true) } }
+    }
+    private var quietLogin = false
+    /// Sets openAtLogin without touching SMAppService (the system already matches).
+    func openAtLoginQuietly(_ on: Bool) { quietLogin = true; openAtLogin = on; quietLogin = false }
+    /// How many unpinned clipboard entries are kept (ClipboardLimits.entryChoices).
+    @Published var clipboardMaxItems: Int { didSet { d.set(clipboardMaxItems, forKey: "clipboardMaxItems"); ClipboardManager.shared.applyLimits() } }
 
     // MARK: Cloud
     /// Optional: your own Google OAuth "Desktop app" client (Settings › Cloud › Advanced).
@@ -50,10 +59,14 @@ final class Prefs: ObservableObject {
     @Published var onboardingDone: Bool { didSet { d.set(onboardingDone, forKey: "onboardingDone") } }
 
     private init() {
+        // 0.2.6: the menu bar item (and its CPU / memory / Shield counter text) is off for
+        // everyone, updaters included. Runs once.
+        PrefsMigration.run(d)
         d.register(defaults: [
             "launcherHotkey": "opt+space", "searchEngine": "google", "fileSearchEnabled": true,
             "clipboardEnabled": true, "clipboardRetentionDays": 30, "snippetExpansionEnabled": true,
-            "deletePermanently": false, "showMenuBarMonitor": true, "menuBarShowsStats": true,
+            "deletePermanently": false, "showMenuBarIcon": false, "openAtLogin": true,
+            "clipboardMaxItems": ClipboardLimits.standard.maxEntries,
             "cloudSearchInLauncher": true, "onboardingDone": false,
             ActiveUserPing.enabledKey: ActiveUserPing.enabledByDefault,
         ])
@@ -76,8 +89,9 @@ final class Prefs: ObservableObject {
         enabledJunkRules = (d.array(forKey: "enabledJunkRules") as? [String])
             ?? JunkRules.all.filter { $0.defaultEnabled }.map { $0.id }
         schedule = JSONStore.load(CleanupSchedule.self, from: "schedule.json") ?? CleanupSchedule()
-        showMenuBarMonitor = d.bool(forKey: "showMenuBarMonitor")
-        menuBarShowsStats = d.bool(forKey: "menuBarShowsStats")
+        showMenuBarIcon = d.bool(forKey: "showMenuBarIcon")
+        openAtLogin = d.bool(forKey: "openAtLogin")
+        clipboardMaxItems = max(50, d.integer(forKey: "clipboardMaxItems"))
         googleClientID = d.string(forKey: "googleClientID") ?? ""
         googleClientSecret = d.string(forKey: "googleClientSecret") ?? ""
         cloudSearchInLauncher = d.bool(forKey: "cloudSearchInLauncher")

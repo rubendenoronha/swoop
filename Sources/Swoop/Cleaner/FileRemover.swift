@@ -6,6 +6,12 @@ struct RemovalReport {
     var removed = 0
     var bytes: Int64 = 0
     var failures: [(path: String, reason: String)] = []
+    /// Restore-log records written by this removal (for Undo).
+    var recordIDs: [UUID] = []
+
+    mutating func merge(_ o: RemovalReport) {
+        removed += o.removed; bytes += o.bytes; failures += o.failures; recordIDs += o.recordIDs
+    }
 }
 
 /// The only place Swoop deletes anything. Every path passes PathSafety first; items go to
@@ -48,11 +54,11 @@ final class FileRemover: ObservableObject {
             do {
                 if permanent {
                     try fm.removeItem(at: u)
-                    record(u, trashed: nil, size: size, module: module, reason: reason)
+                    report.recordIDs.append(record(u, trashed: nil, size: size, module: module, reason: reason))
                 } else {
                     var out: NSURL?
                     try fm.trashItem(at: u, resultingItemURL: &out)
-                    record(u, trashed: (out as URL?)?.path, size: size, module: module, reason: reason)
+                    report.recordIDs.append(record(u, trashed: (out as URL?)?.path, size: size, module: module, reason: reason))
                 }
                 report.removed += 1
                 report.bytes += size
@@ -75,7 +81,7 @@ final class FileRemover: ObservableObject {
             for u in needsFinder {
                 if let to = moved[u] {
                     let size = Sizer.size(of: to)
-                    record(u, trashed: to.path, size: size, module: module, reason: reasons[u] ?? defaultReason)
+                    report.recordIDs.append(record(u, trashed: to.path, size: size, module: module, reason: reasons[u] ?? defaultReason))
                     report.removed += 1
                     report.bytes += size
                 } else {
@@ -91,8 +97,21 @@ final class FileRemover: ObservableObject {
         (try? u.resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink) == true
     }
 
-    func record(_ u: URL, trashed: String?, size: Int64, module: String, reason: String) {
-        log.append(RemovalRecord(originalPath: u.path, trashedPath: trashed, size: size, module: module, reason: reason))
+    @discardableResult
+    func record(_ u: URL, trashed: String?, size: Int64, module: String, reason: String) -> UUID {
+        let r = RemovalRecord(originalPath: u.path, trashedPath: trashed, size: size, module: module, reason: reason)
+        log.append(r)
+        return r.id
+    }
+
+    /// Puts back everything a removal moved to the Trash. Returns the error messages, if any.
+    func undo(_ ids: [UUID]) -> [String] {
+        let set = Set(ids)
+        var errors: [String] = []
+        for r in log.records where set.contains(r.id) && r.canRestore {
+            if let e = restore(r) { errors.append("\((r.originalPath as NSString).lastPathComponent): \(e)") }
+        }
+        return errors
     }
 
     func save() { JSONStore.save(log, to: "removal-log.json") }
@@ -112,6 +131,13 @@ final class FileRemover: ObservableObject {
         let r = remove(urls, module: module, reasons: reasons, defaultReason: reason, forcePermanent: forcePermanent)
         summarize(r)
         return r
+    }
+
+    /// For pages that show their own done state: only speak up when something was skipped.
+    func summarizeFailuresOnly(_ r: RemovalReport) {
+        guard !r.failures.isEmpty else { return }
+        let list = r.failures.prefix(6).map { "• \(($0.path as NSString).lastPathComponent): \($0.reason)" }.joined(separator: "\n")
+        Actions.info("Removed \(r.removed), skipped \(r.failures.count)", "Freed \(Bytes.format(r.bytes)).\n\n\(list)")
     }
 
     func summarize(_ r: RemovalReport) {

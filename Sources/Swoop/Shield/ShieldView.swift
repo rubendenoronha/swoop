@@ -21,7 +21,7 @@ struct ShieldSettings: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            .padding([.horizontal, .top], 16)
+            .padding(.horizontal, Theme.pagePadding).padding(.top, 12)
             .padding(.bottom, 4)
             Group {
                 switch section {
@@ -35,6 +35,7 @@ struct ShieldSettings: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
+        .tint(Theme.twilight)
         .onAppear { shield.uiVisible = true }
         .onDisappear { shield.uiVisible = false }
     }
@@ -51,10 +52,11 @@ struct ShieldOverview: View {
         Form {
             Section {
                 HStack(alignment: .center, spacing: 14) {
-                    Image(systemName: shield.config.enabled ? "shield.lefthalf.filled" : "shield.slash")
-                        .font(.system(size: 34)).foregroundColor(statusColor)
+                    SymbolTile(symbol: shield.config.enabled ? "shield.lefthalf.filled" : "shield.slash",
+                               tint: shield.config.enabled ? Theme.twilight : .secondary, size: 52)
+                        .overlay(alignment: .bottomTrailing) { Circle().fill(statusColor).frame(width: 10, height: 10).offset(x: 2, y: 2) }
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("Swoop Shield").font(.title2.weight(.semibold))
+                        Text("Swoop Shield").font(.system(size: 20, weight: .bold))
                         Text(statusText).font(.callout).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer()
@@ -200,7 +202,7 @@ struct ShieldOverview: View {
 
     private func stat(_ value: String, _ label: String) -> some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(value).font(.title3.weight(.semibold)).monospacedDigit()
+            Text(value).font(.system(size: 22, weight: .bold)).monospacedDigit().foregroundColor(Theme.twilight)
             Text(label).font(.caption).foregroundColor(.secondary)
         }
     }
@@ -534,9 +536,6 @@ struct ShieldAdvancedView: View {
                     ForEach(Upstream.presets, id: \.title) { Text($0.title).tag($0.title) }
                 }
                 .disabled(shield.paxPresent)
-            }
-            Section("Menu bar") {
-                Toggle("Show blocked-today counter in the menu bar", isOn: $shield.menuBarCounter)
             }
             Section("Maintenance") {
                 HStack {

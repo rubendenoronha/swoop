@@ -110,7 +110,7 @@ final class ShieldController: NSObject, ObservableObject {
 
     private override init() {
         let d = UserDefaults.standard
-        d.register(defaults: ["shieldMenuBarCounter": true, "shieldProfileProvider": "adguard"])
+        d.register(defaults: ["shieldMenuBarCounter": false, "shieldProfileProvider": "adguard"])
         let configURL = ShieldController.dir.appendingPathComponent("config.json")
         var c = (try? Data(contentsOf: configURL)).flatMap(ShieldConfig.decode) ?? ShieldConfig()
         if d.object(forKey: "shieldMode") == nil { c.enabled = false }   // first run: off until the user turns it on

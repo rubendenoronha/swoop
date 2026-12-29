@@ -18,20 +18,8 @@ enum Onboarding {
 
     /// Registers (or leaves unregistered) Swoop as a login item when setup finishes.
     static func applyLaunchAtLogin(_ on: Bool) {
-        let service = SMAppService.mainApp
-        do {
-            if on {
-                if service.status != .enabled { try service.register() }
-            } else if service.status == .enabled {
-                try service.unregister()
-            }
-        } catch {
-            NSLog("Swoop: launch at login: \(error.localizedDescription)")
-        }
-        if on && service.status == .requiresApproval {
-            Actions.info("Open Swoop at login", "Approve Swoop in System Settings › General › Login Items.")
-            SMAppService.openSystemSettingsLoginItems()
-        }
+        // 0.2.6: the preference is the source of truth; BackgroundKeeper keeps SMAppService in line.
+        if Prefs.shared.openAtLogin != on { Prefs.shared.openAtLogin = on } else { BackgroundKeeper.shared.applyLoginItem(userInitiated: true) }
     }
 
     private static func make() -> NSWindow {
