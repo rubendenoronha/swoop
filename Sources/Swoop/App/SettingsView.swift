@@ -118,6 +118,8 @@ struct SettingsRoot: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .scrollContentBackground(.hidden)
+            .background(Theme.pageBackground)
             .tint(state.tab == .shield ? Theme.twilight : Theme.dusk)
         }
         .tint(Theme.dusk)
@@ -136,15 +138,26 @@ struct GeneralSettings: View {
             Section("Background") {
                 StatusRow(title: "Running in background", value: keeper.health.runningText,
                           ok: keeper.health.launcherHotkeyRegistered)
-                StatusRow(title: "Open at login", value: keeper.health.openAtLoginText,
-                          ok: !prefs.openAtLogin || keeper.health.loginItem == .enabled) {
-                    if prefs.openAtLogin && keeper.health.loginItem == .requiresApproval {
-                        Button("Open Login Items") { keeper.openLoginItemsSettings() }.buttonStyle(.secondary)
-                    } else if !keeper.health.launcherHotkeyRegistered {
+                if !keeper.health.launcherHotkeyRegistered {
+                    HStack {
+                        Text("The Open Swoop hotkey isn't registered.").font(.caption).foregroundColor(.orange)
+                        Spacer()
                         Button("Fix") { HotKeyCenter.shared.reload(); keeper.check() }.buttonStyle(.secondary)
                     }
                 }
-                Toggle("Open Swoop at login", isOn: $prefs.openAtLogin)
+                Toggle(isOn: $prefs.openAtLogin) {
+                    HStack(spacing: 6) {
+                        Text("Open at login")
+                        Text(keeper.health.openAtLoginText).foregroundColor(keeper.health.loginItem == .enabled || !prefs.openAtLogin ? .secondary : .orange)
+                    }
+                }
+                if prefs.openAtLogin && keeper.health.loginItem == .requiresApproval {
+                    HStack {
+                        Text("macOS needs your OK in System Settings › General › Login Items.").font(.caption).foregroundColor(.orange)
+                        Spacer()
+                        Button("Open Login Items") { keeper.openLoginItemsSettings() }.buttonStyle(.secondary)
+                    }
+                }
                 Toggle("Show Swoop in the menu bar", isOn: $prefs.showMenuBarIcon)
                 Text("Swoop has no Dock icon. Press your hotkey, or open Swoop again from Finder, Launchpad or Spotlight, to bring it up.")
                     .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)

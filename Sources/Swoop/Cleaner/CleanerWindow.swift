@@ -176,20 +176,21 @@ struct CleanerSidebar: View {
                 Text("swoop")
                     .font(Theme.wordmark(22))
                     .foregroundColor(Theme.dusk)
-                    .padding(.horizontal, 12).padding(.top, 34).padding(.bottom, 10)
+                    .padding(.horizontal, 12).padding(.top, 30).padding(.bottom, 6)
                 ForEach(CleanerModule.sections, id: \.self) { section in
                     if !section.isEmpty {
                         Text(section.uppercased())
                             .font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
-                            .padding(.horizontal, 12).padding(.top, 14).padding(.bottom, 4)
+                            .padding(.horizontal, 12).padding(.top, 10).padding(.bottom, 3)
                     }
                     ForEach(CleanerModule.allCases.filter { $0.section == section }) { m in
                         SidebarRow(module: m, selected: selection == m) { selection = m }
                     }
                 }
             }
-            .padding(.horizontal, 10).padding(.bottom, 16)
+            .padding(.horizontal, 10).padding(.bottom, 12)
         }
+        .scrollIndicators(.never)
         .background(VisualEffectBackground(material: .sidebar))
     }
 }
@@ -213,7 +214,7 @@ struct SidebarRow: View {
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 10)
-            .frame(height: 30)
+            .frame(height: 28)
             .background(RoundedRectangle(cornerRadius: 8, style: .continuous)
                 .fill(selected ? Theme.dusk : (hover ? Color.primary.opacity(0.06) : .clear)))
             .contentShape(Rectangle())

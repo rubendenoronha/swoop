@@ -150,14 +150,8 @@ struct SmartScanView: View {
                                 symbol: "arrow.down.app") { state.module = .updates }
                 }
                 if !m.items.isEmpty {
-                    HStack {
-                        Text("What will be cleaned").font(.system(size: 15, weight: .semibold))
-                        Spacer()
-                        DetailsToggle(shown: $m.showDetails)
-                    }
-                    if m.showDetails {
-                        CleanItemCards(items: $m.items)
-                    }
+                    Text("What will be cleaned").font(.system(size: 15, weight: .semibold)).padding(.top, 4)
+                    CleanItemCards(items: $m.items)
                 }
             }
             .padding(.horizontal, Theme.pagePadding).padding(.bottom, 20)
@@ -176,9 +170,25 @@ struct CleanItemCards: View {
 struct CleanItemListBody: View {
     @Binding var items: [CleanItem]
     var expanded = false
+    /// One card with every item as a row, its group as the caption (Uninstaller).
+    var flat = false
     @State private var open: Set<String> = []
 
     var body: some View {
+        if flat { flatBody } else { groupedBody }
+    }
+
+    private var flatBody: some View {
+        VStack(spacing: 0) {
+            ForEach(items.indices, id: \.self) { i in
+                if i > 0 { Divider().padding(.leading, 58) }
+                CleanItemRow(item: $items[i], caption: items[i].group == "Application" ? "The app" : items[i].group, large: true)
+            }
+        }
+        .card(padding: 10)
+    }
+
+    @ViewBuilder private var groupedBody: some View {
         let groups: [String] = items.reduce(into: []) { if !$0.contains($1.group) { $0.append($1.group) } }
         VStack(spacing: 10) {
             ForEach(groups, id: \.self) { g in
@@ -216,15 +226,19 @@ struct CleanItemListBody: View {
 
 struct CleanItemRow: View {
     @Binding var item: CleanItem
+    /// Shown instead of the path (the path stays in the tooltip).
+    var caption: String?
+    var large = false
     var body: some View {
         HStack(spacing: 10) {
             CheckCircle(on: $item.selected)
-            Image(nsImage: IconCache.icon(for: item.url.path)).resizable().frame(width: 18, height: 18)
+            Image(nsImage: IconCache.icon(for: item.url.path)).resizable().frame(width: large ? 24 : 18, height: large ? 24 : 18)
             VStack(alignment: .leading, spacing: 1) {
-                Text(item.url.lastPathComponent).font(.system(size: 12.5)).lineLimit(1)
-                Text((item.url.path as NSString).abbreviatingWithTildeInPath + (item.detail.isEmpty ? "" : " · " + item.detail))
+                Text(item.url.lastPathComponent).font(.system(size: large ? 13 : 12.5)).lineLimit(1).truncationMode(.middle)
+                Text(caption ?? ((item.url.path as NSString).abbreviatingWithTildeInPath + (item.detail.isEmpty ? "" : " · " + item.detail)))
                     .font(.system(size: 10.5)).foregroundColor(.secondary).lineLimit(1).truncationMode(.middle)
             }
+            .help((item.url.path as NSString).abbreviatingWithTildeInPath)
             Spacer(minLength: 8)
             Text(Bytes.format(item.size)).font(.system(size: 12)).monospacedDigit().foregroundColor(.secondary)
             WhySafe(note: item.note)
@@ -824,7 +838,7 @@ struct UninstallerView: View {
                     }
                     Spacer()
                 }
-                CleanItemListBody(items: Binding(get: { m.target?.items ?? [] }, set: { m.target?.items = $0 }), expanded: true)
+                CleanItemListBody(items: Binding(get: { m.target?.items ?? [] }, set: { m.target?.items = $0 }), expanded: true, flat: true)
                 Text("Everything ticked is removed together. Items matched only by name are left unticked so you can check them.")
                     .font(.system(size: 11)).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
             }
