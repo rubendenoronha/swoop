@@ -136,6 +136,7 @@ jobs:
           ls -la "$RUNNER_TEMP/shots"
           test -n "$(ls "$RUNNER_TEMP"/shots/*.png 2>/dev/null)"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: Swoop-${{ env.SWOOP_VERSION }}-screenshots
           path: ${{ runner.temp }}/shots/*.png

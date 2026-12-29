@@ -12,14 +12,28 @@ enum ScreenshotRenderer {
         app.appearance = NSAppearance(named: .aqua)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         // Never hang CI.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 150) { print("screenshots: timed out"); exit(3) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 240) { print("screenshots: timed out"); exit(3) }
+        let args = CommandLine.arguments
+        let only = args.firstIndex(of: "--only").flatMap { $0 + 1 < args.count ? args[$0 + 1] : nil }
         DispatchQueue.main.async {
-            var ok = 0
-            for shot in shots() {
-                if render(shot.view, size: shot.size, to: dir.appendingPathComponent(shot.name + ".png"), settle: shot.settle) { ok += 1 }
+            if let name = only {
+                // Child process: one shot.
+                guard let shot = shots().first(where: { $0.name == name }) else { exit(4) }
+                exit(render(shot.view, size: shot.size, to: dir.appendingPathComponent(shot.name + ".png"), settle: shot.settle) ? 0 : 1)
             }
-            print("screenshots: wrote \(ok) PNGs to \(dir.path)")
-            exit(ok > 0 ? 0 : 1)
+            // Parent: each shot in its own process, so one crashing view can't take the rest down.
+            var failed: [String] = []
+            let me = Bundle.main.executableURL ?? URL(fileURLWithPath: args[0])
+            for shot in shots() {
+                let p = Process()
+                p.executableURL = me
+                p.arguments = ["--render-screenshots", dir.path, "--only", shot.name]
+                do { try p.run() } catch { failed.append(shot.name); continue }
+                p.waitUntilExit()
+                if p.terminationStatus != 0 { failed.append(shot.name); print("screenshots: \(shot.name) FAILED (status \(p.terminationStatus))") }
+            }
+            print("screenshots: \(shots().count - failed.count) written to \(dir.path); failed: \(failed)")
+            exit(failed.isEmpty ? 0 : 1)
         }
         app.run()
         exit(0)

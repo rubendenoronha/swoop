@@ -187,20 +187,12 @@ struct SunburstView: View {
             let ring = (outer - inner) / 3
             let arcs = SunburstLayout.arcs(for: node)
             ZStack {
-                Canvas { ctx, _ in
-                    for a in arcs {
-                        let r0 = inner + ring * CGFloat(a.depth - 1) + 1.5
-                        let r1 = r0 + ring - 3
-                        var p = Path()
-                        p.addArc(center: center, radius: r1, startAngle: .radians(a.start - .pi / 2 + 0.006),
-                                 endAngle: .radians(a.end - .pi / 2 - 0.006), clockwise: false)
-                        p.addArc(center: center, radius: r0, startAngle: .radians(a.end - .pi / 2 - 0.006),
-                                 endAngle: .radians(a.start - .pi / 2 + 0.006), clockwise: true)
-                        p.closeSubpath()
-                        let highlighted = hovered?.path == a.node.path || selectedPath == a.node.path
-                        let opacity = highlighted ? 1.0 : [0.95, 0.68, 0.45][min(2, a.depth - 1)]
-                        ctx.fill(p, with: .color(a.color.opacity(opacity)))
-                    }
+                // Plain shapes rather than Canvas: renders the same everywhere (no Metal needed).
+                ForEach(Array(arcs.enumerated()), id: \.offset) { _, a in
+                    let r0 = inner + ring * CGFloat(a.depth - 1) + 1.5
+                    let highlighted = hovered?.path == a.node.path || selectedPath == a.node.path
+                    RingSegment(center: center, inner: r0, outer: r0 + ring - 3, start: a.start, end: a.end)
+                        .fill(a.color.opacity(highlighted ? 1.0 : [0.95, 0.68, 0.45][min(2, a.depth - 1)]))
                 }
                 VStack(spacing: 2) {
                     Text(hovered?.name ?? node.name).font(.system(size: 13, weight: .semibold)).lineLimit(1)
@@ -231,6 +223,26 @@ struct SunburstView: View {
         var angle = atan2(Double(dy), Double(dx)) + .pi / 2
         if angle < 0 { angle += 2 * .pi }
         return arcs.first { $0.depth == depth && angle >= $0.start && angle < $0.end }?.node
+    }
+}
+
+/// One ring segment (angles in radians, 0 = 12 o'clock, clockwise).
+struct RingSegment: Shape {
+    let center: CGPoint
+    let inner: CGFloat
+    let outer: CGFloat
+    let start: Double
+    let end: Double
+
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        let gap = min(0.006, (end - start) / 4)
+        p.addArc(center: center, radius: outer, startAngle: .radians(start - .pi / 2 + gap),
+                 endAngle: .radians(end - .pi / 2 - gap), clockwise: false)
+        p.addArc(center: center, radius: inner, startAngle: .radians(end - .pi / 2 - gap),
+                 endAngle: .radians(start - .pi / 2 + gap), clockwise: true)
+        p.closeSubpath()
+        return p
     }
 }
 
