@@ -44,7 +44,7 @@ final class PostUpdateChecker: ObservableObject {
     /// A few seconds after launch, once hotkeys and the login item had their first go.
     func runAfterLaunch() {
         guard isUpdateLaunch else { return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in self?.run() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in self?.run() }
     }
 
     func run() {

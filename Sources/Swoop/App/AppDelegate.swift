@@ -31,13 +31,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         DispatchQueue.global(qos: .utility).async { _ = Providers.scanApps() }
         if !Prefs.shared.onboardingDone {
             Onboarding.show()
-        } else if afterUpdate || relaunchedByUpdater {
+        } else {
             // Post-update health check: "updated and ready" note, or the fix-it sheet.
-            PostUpdateChecker.shared.runAfterLaunch()
-        } else if !atLogin {
-            // Opened by hand (Finder, Launchpad, Spotlight): show something, since there is
-            // no Dock icon and usually no menu bar icon.
-            DispatchQueue.main.async { LauncherController.shared.show(mode: .root) }
+            if afterUpdate { PostUpdateChecker.shared.runAfterLaunch() }
+            if !atLogin && !relaunchedByUpdater {
+                // Opened by hand (Finder, Launchpad, Spotlight): show something, since there is
+                // no Dock icon and usually no menu bar icon.
+                DispatchQueue.main.async { LauncherController.shared.show(mode: .root) }
+            }
         }
     }
 

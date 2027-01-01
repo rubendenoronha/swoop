@@ -246,6 +246,7 @@ final class UpdateController: ObservableObject {
         do {
             try helper.run()
         } catch {
+            busy = false
             Actions.info("Swoop \(r.version) is installed", "Quit Swoop and open it again to start the new version.")
             return
         }
