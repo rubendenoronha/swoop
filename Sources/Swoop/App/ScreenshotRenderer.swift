@@ -157,6 +157,21 @@ enum ScreenshotRenderer {
         sh.tab = .clipboard
         out.append(Shot(name: "07-settings-clipboard", size: NSSize(width: 820, height: 580), view: AnyView(SettingsRoot(state: sh).frame(width: 820, height: 580))))
 
+        // 0.2.7: Settings › General › Updates (a newer version found), tall enough to show the section.
+        UpdateController.shared.preview(status: .available("0.2.8"), lastCheck: Date().addingTimeInterval(-120),
+                                        available: "0.2.8", version: "0.2.7")
+        let su = SettingsState()
+        su.tab = .general
+        out.append(Shot(name: "08-settings-updates", size: NSSize(width: 820, height: 860), view: AnyView(SettingsRoot(state: su).frame(width: 820, height: 860))))
+
+        // 0.2.7: the post-update fix-it sheet (hotkey taken by another app, login item needs approval).
+        let checker = PostUpdateChecker.shared
+        checker.previewVersion = "0.2.7"
+        checker.previewOutcome = .needsAttention([.hotkeyNotWorking("⌥Space is already used by another app."), .loginItemNeedsApproval])
+        out.append(Shot(name: "09-post-update-fixit", size: NSSize(width: 500, height: 470), view: AnyView(
+            PostUpdateView(checker: checker, onDone: {}).frame(width: 500, height: 470, alignment: .top).background(Theme.pageBackground)
+        )))
+
         // Every sidebar page renders (proves each item switches to its own page).
         for m in CleanerModule.allCases where ![.smartScan, .uninstaller, .spaceLens].contains(m) {
             out.append(Shot(name: "nav-\(m.rawValue)", size: NSSize(width: 860, height: 580), settle: 0.5, view: cleaner(m) { s in

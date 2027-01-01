@@ -38,7 +38,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SWOOP_VERSION: "0.2.6"
+  SWOOP_VERSION: "0.2.7"
 
 jobs:
   core-linux:
@@ -251,7 +251,11 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "dist/Swoop-$SWOOP_VERSION.dmg" dist/Swoop.dmg --clobber
           else
-            gh release create "$TAG" "dist/Swoop-$SWOOP_VERSION.dmg" dist/Swoop.dmg --title "Swoop $SWOOP_VERSION" --notes "Swoop $SWOOP_VERSION. $NOTE"
+            if [[ -f "docs/release-notes/$SWOOP_VERSION.md" ]]; then
+              gh release create "$TAG" "dist/Swoop-$SWOOP_VERSION.dmg" dist/Swoop.dmg --title "Swoop $SWOOP_VERSION" --notes-file "docs/release-notes/$SWOOP_VERSION.md" --latest
+            else
+              gh release create "$TAG" "dist/Swoop-$SWOOP_VERSION.dmg" dist/Swoop.dmg --title "Swoop $SWOOP_VERSION" --notes "Swoop $SWOOP_VERSION. $NOTE" --latest
+            fi
           fi
       - name: Publish logs to the ci-logs branch
         if: always()

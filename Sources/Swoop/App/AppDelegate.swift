@@ -11,7 +11,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let atLogin = BackgroundKeeper.launchedAtLogin
+        let relaunchedByUpdater = CommandLine.arguments.contains("--swoop-updated")
         NSApp.setActivationPolicy(.accessory)
+        // First launch of a new version? (Decided before anything else touches the settings.)
+        let afterUpdate = PostUpdateChecker.shared.prepare()
         // Hotkeys first, before any window: launched hidden at login they must still work.
         HotKeyCenter.shared.reload()
         NSApp.mainMenu = makeMainMenu()
@@ -24,9 +27,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         CleanupScheduler.shared.start()
         ShieldController.shared.start()
         ActiveUserPingService.shared.start()
+        UpdateController.shared.start()         // daily check for a newer Swoop (can be switched off)
         DispatchQueue.global(qos: .utility).async { _ = Providers.scanApps() }
         if !Prefs.shared.onboardingDone {
             Onboarding.show()
+        } else if afterUpdate || relaunchedByUpdater {
+            // Post-update health check: "updated and ready" note, or the fix-it sheet.
+            PostUpdateChecker.shared.runAfterLaunch()
         } else if !atLogin {
             // Opened by hand (Finder, Launchpad, Spotlight): show something, since there is
             // no Dock icon and usually no menu bar icon.
@@ -56,6 +63,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         main.addItem(appItem)
         let appMenu = NSMenu()
         appMenu.addItem(withTitle: "About Swoop", action: #selector(showAbout), keyEquivalent: "").target = self
+        appMenu.addItem(withTitle: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "").target = self
         appMenu.addItem(withTitle: "Settings…", action: #selector(showSettings), keyEquivalent: ",").target = self
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle: "Quit Swoop", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
@@ -84,4 +92,5 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func showAbout() { SettingsWindow.show(tab: .about) }
     @objc private func showSettings() { SettingsWindow.show(tab: .general) }
+    @objc private func checkForUpdates() { UpdateController.shared.check(userInitiated: true) }
 }

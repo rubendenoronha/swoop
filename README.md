@@ -11,7 +11,7 @@
 
 macOS 13 Ventura or later · Apple silicon and Intel (universal) · Swift / SwiftUI + AppKit · MIT licence · [swoopkey.com](https://swoopkey.com)
 
-No accounts, no subscriptions, no upsells, no tracking: just one [anonymous daily ping](#anonymous-daily-ping) you can switch off. Swoop is not on the Mac App Store: the App Sandbox would stop a launcher and cleaner from doing their job.
+No accounts, no subscriptions, no upsells, no tracking: just one [anonymous daily ping](#anonymous-daily-ping), plus a [daily check for updates](#updates) on GitHub, both of which you can switch off. Swoop is not on the Mac App Store: the App Sandbox would stop a launcher and cleaner from doing their job.
 
 ## Launcher
 
@@ -103,13 +103,26 @@ It carries no identifier, no cookie, no query string, no body and no device, usa
 
 The code is [`Sources/SwoopCore/ActiveUserPing.swift`](Sources/SwoopCore/ActiveUserPing.swift) and [`Sources/Swoop/App/ActiveUserPingService.swift`](Sources/Swoop/App/ActiveUserPingService.swift). More at [swoopkey.com/privacy](https://swoopkey.com/privacy/).
 
+## Updates
+
+Since 0.2.7 Swoop updates itself. About a minute after it starts, and then once a day, it asks GitHub for the newest release (**Settings › General › Updates › Check for updates automatically**, on by default), and you can check any time with **Check for Updates…** in the launcher or in Settings.
+
+- The check is one anonymous HTTPS `GET` of `https://api.github.com/repos/rubendenoronha/swoop/releases/latest`: no identifier, cookie, query string or body, User-Agent `Swoop`. Only when there is a newer version does Swoop download that release's DMG from GitHub.
+- With **Install updates automatically** on (the default), the new version is installed while you're not using Swoop, and Swoop relaunches. It is only installed if its code signature is valid, it is signed by the same Developer ID team as the copy you're running, Gatekeeper accepts it (notarised by Apple) and its version matches the release. The installed copy is swapped atomically and kept until the new one starts; if the new one doesn't start, the old one is put back.
+- If Swoop can't update itself (it needs an administrator's password, it's running from the disk image or a translocated copy, or something fails), it tells you "Swoop X is available" with a **Download** button for [the latest DMG](https://github.com/rubendenoronha/swoop/releases/latest/download/Swoop.dmg). It never asks for a password out of the blue.
+- After every update Swoop checks that the Open Swoop hotkey is set and registered and that it will keep running in the background and open at login. It fixes what it can, then says "Swoop is updated and ready" or shows a short fix-it sheet (record a new hotkey, or approve Swoop in System Settings › General › Login Items).
+
+Updating from 0.2.6 or older: those versions have no updater, so download [the latest Swoop](https://github.com/rubendenoronha/swoop/releases/latest/download/Swoop.dmg) once and drag it to Applications.
+
+The code is [`Sources/SwoopCore/AppUpdate.swift`](Sources/SwoopCore/AppUpdate.swift), [`Sources/SwoopCore/PostUpdateCheck.swift`](Sources/SwoopCore/PostUpdateCheck.swift), [`Sources/Swoop/App/Updater.swift`](Sources/Swoop/App/Updater.swift) and [`Sources/Swoop/App/PostUpdate.swift`](Sources/Swoop/App/PostUpdate.swift).
+
 ## Build
 
 Command Line Tools only (`xcode-select --install`); no Xcode project.
 
 ```sh
 swift build && swift test          # SwoopCore + ShieldCore also build and test on Linux
-./scripts/build-app.sh             # dist/Swoop.app + dist/Swoop-0.2.0.dmg (ad-hoc signed)
+./scripts/build-app.sh             # dist/Swoop.app + dist/Swoop-0.2.7.dmg (ad-hoc signed)
 UNIVERSAL=1 ./scripts/build-app.sh # arm64 + x86_64
 open dist/Swoop.app
 

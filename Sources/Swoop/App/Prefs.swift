@@ -56,6 +56,14 @@ final class Prefs: ObservableObject {
         didSet { d.set(anonymousDailyPing, forKey: ActiveUserPing.enabledKey); if anonymousDailyPing { ActiveUserPingService.shared.check() } }
     }
 
+    // MARK: Updates
+    /// Check GitHub for a newer Swoop once a day (SwoopCore/AppUpdate.swift).
+    @Published var autoCheckUpdates: Bool {
+        didSet { d.set(autoCheckUpdates, forKey: AppUpdate.autoCheckKey); UpdateController.shared.settingsChanged() }
+    }
+    /// Install verified updates by itself (when Swoop is idle and no password is needed).
+    @Published var autoInstallUpdates: Bool { didSet { d.set(autoInstallUpdates, forKey: AppUpdate.autoInstallKey) } }
+
     @Published var onboardingDone: Bool { didSet { d.set(onboardingDone, forKey: "onboardingDone") } }
 
     private init() {
@@ -69,6 +77,8 @@ final class Prefs: ObservableObject {
             "clipboardMaxItems": ClipboardLimits.standard.maxEntries,
             "cloudSearchInLauncher": true, "onboardingDone": false,
             ActiveUserPing.enabledKey: ActiveUserPing.enabledByDefault,
+            AppUpdate.autoCheckKey: AppUpdate.autoCheckByDefault,
+            AppUpdate.autoInstallKey: AppUpdate.autoInstallByDefault,
         ])
         launcherHotkey = d.string(forKey: "launcherHotkey") ?? "opt+space"
         var b = (d.dictionary(forKey: "bindings") as? [String: String]) ?? [:]
@@ -96,6 +106,8 @@ final class Prefs: ObservableObject {
         googleClientSecret = d.string(forKey: "googleClientSecret") ?? ""
         cloudSearchInLauncher = d.bool(forKey: "cloudSearchInLauncher")
         anonymousDailyPing = d.bool(forKey: ActiveUserPing.enabledKey)
+        autoCheckUpdates = d.bool(forKey: AppUpdate.autoCheckKey)
+        autoInstallUpdates = d.bool(forKey: AppUpdate.autoInstallKey)
         onboardingDone = d.bool(forKey: "onboardingDone")
     }
 

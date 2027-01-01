@@ -78,6 +78,8 @@ final class CommandCatalog {
             ["scripts", "extensions"], .scripts) { NSWorkspace.shared.open(URL(fileURLWithPath: Prefs.shared.scriptsFolder)) }
         add("command.reload-scripts", "Reload Script Commands", "Re-read the scripts folder", "arrow.clockwise",
             ["scripts", "refresh"], .scripts) { ScriptCommands.shared.reload() }
+        add("command.check-updates", "Check for Updates…", "Get the newest version of Swoop", "arrow.down.circle",
+            ["update", "upgrade", "version", "new version", "swoop"], .launcher) { UpdateController.shared.check(userInitiated: true) }
         add("command.quit-swoop", "Quit Swoop", "", "power", ["exit"], .launcher) { NSApp.terminate(nil) }
 
         // Window management

@@ -162,6 +162,7 @@ struct GeneralSettings: View {
                 Text("Swoop has no Dock icon. Press your hotkey, or open Swoop again from Finder, Launchpad or Spotlight, to bring it up.")
                     .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
             }
+            Section("Updates") { UpdatesSection() }
             Section("Open Swoop") {
                 LabeledContent("Hotkey") { HotkeyRecorder(actionID: HotKeyCenter.launcherID, title: "Open Swoop", allowsClear: false) }
                 Text("Any combination works, including ⌘Space (turn off Spotlight's shortcut first: System Settings › Keyboard › Keyboard Shortcuts… › Spotlight), or a double-tapped modifier such as ⌥⌥.")
@@ -202,6 +203,65 @@ struct GeneralSettings: View {
                 Button("Show Welcome Again") { Onboarding.show() }
             }
         }.formStyle(.grouped)
+    }
+}
+
+/// Settings › General › Updates.
+struct UpdatesSection: View {
+    @ObservedObject private var prefs = Prefs.shared
+    @ObservedObject private var updates = UpdateController.shared
+
+    private var statusText: String {
+        switch updates.status {
+        case .checking: return "Checking…"
+        case .downloading(let f): return "Downloading… \(Int((f * 100).rounded()))%"
+        case .installing: return "Installing…"
+        case .available(let v): return "Swoop \(v) is available"
+        case .failed(let m): return m
+        case .upToDate: return "Up to date" + checked
+        case .idle: return updates.lastCheck == nil ? "Not checked yet" : "Checked" + checked
+        }
+    }
+    private var checked: String {
+        guard let d = updates.lastCheck else { return "" }
+        let f = RelativeDateTimeFormatter()
+        f.unitsStyle = .full
+        return " · checked " + f.localizedString(for: d, relativeTo: Date())
+    }
+    private var ok: Bool {
+        switch updates.status {
+        case .failed, .available: return false
+        default: return true
+        }
+    }
+    private var working: Bool {
+        switch updates.status {
+        case .checking, .downloading, .installing: return true
+        default: return false
+        }
+    }
+
+    var body: some View {
+        StatusRow(title: "Swoop \(updates.currentVersion)", value: statusText, ok: ok) {
+            Button("Check for Updates…") { updates.check(userInitiated: true) }
+                .buttonStyle(.secondary).disabled(working)
+        }
+        if let v = updates.availableVersion, !working {
+            HStack(spacing: 8) {
+                Text("Swoop \(v) is ready to download.").font(.caption).foregroundColor(.secondary)
+                Spacer()
+                Button("Release Notes") { updates.openReleaseNotes() }.buttonStyle(.link)
+                Button("Download") { updates.openDownload() }.buttonStyle(.secondary)
+                if updates.availableCanInstall {
+                    Button("Install and Relaunch") { updates.installAvailable() }.buttonStyle(.primarySmall)
+                }
+            }
+        }
+        Toggle("Check for updates automatically", isOn: $prefs.autoCheckUpdates)
+        Toggle("Install updates automatically", isOn: $prefs.autoInstallUpdates)
+            .disabled(!prefs.autoCheckUpdates)
+        Text("Once a day Swoop asks GitHub whether there's a newer version (an anonymous request, nothing about you is sent). Updates install only if Apple's notarisation and Swoop's own Developer ID signature check out, while you're not using Swoop.")
+            .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
     }
 }
 
@@ -526,7 +586,7 @@ struct AboutSettings: View {
             Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 96, height: 96)
             Text("swoop").font(Theme.wordmark(40)).foregroundColor(Theme.dusk)
             Text("Version \(version)").foregroundColor(.secondary)
-            Text("A free, open-source launcher and Mac cleaner. No accounts, no upsells, no tracking: just one anonymous daily ping you can switch off in Settings.")
+            Text("A free, open-source launcher and Mac cleaner. No accounts, no upsells, no tracking: just one anonymous daily ping, plus a daily check for updates on GitHub, both of which you can switch off in Settings.")
                 .multilineTextAlignment(.center).frame(maxWidth: 420)
             Button("swoopkey.com") { Actions.openURLString("https://swoopkey.com") }.buttonStyle(.link)
             Text("© 2026 DE NORONHA LTD · MIT Licence").font(.caption).foregroundColor(.secondary)

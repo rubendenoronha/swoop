@@ -30,12 +30,7 @@ final class BackgroundKeeper: ObservableObject {
     func start() {
         guard !started else { return }
         started = true
-        let info = ProcessInfo.processInfo
-        // An accessory app with no windows is exactly what macOS likes to quit or nap.
-        info.disableAutomaticTermination("Swoop listens for its hotkey")
-        info.disableSuddenTermination()
-        activity = info.beginActivity(options: [.userInitiatedAllowingIdleSystemSleep, .automaticTerminationDisabled],
-                                      reason: "Swoop listens for its global hotkey")
+        ensureKeepAlive()
 
         let ws = NSWorkspace.shared.notificationCenter
         for name in [NSWorkspace.didWakeNotification, NSWorkspace.screensDidWakeNotification,
@@ -63,6 +58,19 @@ final class BackgroundKeeper: ObservableObject {
         RunLoop.main.add(t, forMode: .common)
         timer = t
         check()
+    }
+
+    /// App Nap and automatic termination are held off (see ensureKeepAlive).
+    var appNapBlocked: Bool { activity != nil }
+
+    /// An accessory app with no windows is exactly what macOS likes to quit or nap.
+    func ensureKeepAlive() {
+        guard activity == nil else { return }
+        let info = ProcessInfo.processInfo
+        info.disableAutomaticTermination("Swoop listens for its hotkey")
+        info.disableSuddenTermination()
+        activity = info.beginActivity(options: [.userInitiatedAllowingIdleSystemSleep, .automaticTerminationDisabled],
+                                      reason: "Swoop listens for its global hotkey")
     }
 
     // MARK: Login item
