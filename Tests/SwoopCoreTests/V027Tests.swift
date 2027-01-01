@@ -147,7 +147,7 @@ final class AppUpdateTests: XCTestCase {
 
     func testVerification() {
         let v = SemVer("0.2.8")!
-        func check(_ version: String? = "0.2.8", id: String? = "com.swoopkey.swoop", running: String? = "TEAM123456",
+        func check(version: String? = "0.2.8", id: String? = "com.swoopkey.swoop", running: String? = "TEAM123456",
                    candidate: String? = "TEAM123456", codesign: Bool = true, gatekeeper: Bool = true) -> String? {
             UpdatePolicy.verify(expectedVersion: v, bundleVersion: version, expectedBundleID: "com.swoopkey.swoop", bundleID: id,
                                 runningTeamID: running, candidateTeamID: candidate, codesignOK: codesign, gatekeeperOK: gatekeeper)

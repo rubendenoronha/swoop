@@ -499,7 +499,7 @@ enum UpdateInstaller {
             ].joined(separator: " && ")
                 + " && { /bin/mv \(q(previous.path)) \(q(trash)) && /usr/sbin/chown -R \(getuid()) \(q(trash)) || true; }"
                 + " || { /bin/rm -rf \(q(staged.path)); exit 1; }"
-            let (ok, out) = SystemActions.runAsAdmin(cmd, prompt: "Swoop wants to install version \(expected).")
+            let (ok, out) = Shell.runAsAdmin(cmd, prompt: "Swoop wants to install version \(expected).")
             if !ok {
                 if out.contains("-128") || out.localizedCaseInsensitiveContains("cancel") { return .failure(Failure(message: cancelledMessage)) }
                 return .failure(Failure(message: "Installing with administrator rights failed."))
