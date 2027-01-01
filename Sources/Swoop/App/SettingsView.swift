@@ -248,7 +248,8 @@ struct UpdatesSection: View {
         }
         if let v = updates.availableVersion, !working {
             HStack(spacing: 8) {
-                Text("Swoop \(v) is ready to download.").font(.caption).foregroundColor(.secondary)
+                Text(updates.availableCanInstall ? "Install it now, or download it yourself." : "Download Swoop \(v) and drag it to Applications.")
+                    .font(.caption).foregroundColor(.secondary)
                 Spacer()
                 Button("Release Notes") { updates.openReleaseNotes() }.buttonStyle(.link)
                 Button("Download") { updates.openDownload() }.buttonStyle(.secondary)
