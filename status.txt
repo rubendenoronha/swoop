@@ -1,0 +1,5 @@
+status: success
+run: https://github.com/rubendenoronha/swoop/actions/runs/53170337119
+commit: 66c7ce96c40f36bcaca9769d843278c874e21fd0
+ref: refs/tags/v0.2.7
+finished: 2027-01-01T17:16:09Z

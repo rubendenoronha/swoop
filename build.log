@@ -1,0 +1,232 @@
+
+==> Building Swoop 0.2.7 (release)
+Building for production...
+[0/21] Write sources
+[8/21] Write swift-version--79AA4F9932D1E87A.txt
+[10/25] Compiling SwoopSafariBlocker main.swift
+[10/25] Write Objects.LinkFileList
+[11/25] Linking SwoopSafariBlocker
+[13/25] Compiling SwoopSafariWebExtension main.swift
+[13/25] Write Objects.LinkFileList
+[14/25] Linking SwoopSafariWebExtension
+[16/25] Compiling SwoopCore ActiveUserPing.swift
+[17/25] Compiling ShieldCore BloomFilter.swift
+[18/29] Compiling swoop_resolver main.swift
+[18/29] Write Objects.LinkFileList
+[19/29] Linking swoop-resolver
+[21/29] Compiling swoop_shield_compile main.swift
+[21/29] Write Objects.LinkFileList
+[22/29] Linking swoop-shield-compile
+[24/29] Compiling SwoopShieldExtension DNSProxyProvider.swift
+[24/29] Write Objects.LinkFileList
+[25/29] Linking SwoopShieldExtension
+[27/29] Compiling Swoop ActiveUserPingService.swift
+[27/29] Write Objects.LinkFileList
+[28/29] Linking Swoop
+Build complete! (195.83s)
+Building for production...
+[0/21] Write sources
+[8/21] Write swift-version--79AA4F9932D1E87A.txt
+[10/25] Compiling SwoopSafariBlocker main.swift
+[10/25] Write Objects.LinkFileList
+[11/25] Linking SwoopSafariBlocker
+[13/25] Compiling SwoopSafariWebExtension main.swift
+[13/25] Write Objects.LinkFileList
+[14/25] Linking SwoopSafariWebExtension
+[16/25] Compiling SwoopCore ActiveUserPing.swift
+[17/25] Compiling ShieldCore BloomFilter.swift
+[18/29] Compiling swoop_resolver main.swift
+[18/29] Write Objects.LinkFileList
+[19/29] Linking swoop-resolver
+[21/29] Compiling SwoopShieldExtension DNSProxyProvider.swift
+[21/29] Write Objects.LinkFileList
+[23/29] Compiling swoop_shield_compile main.swift
+[23/29] Write Objects.LinkFileList
+[24/29] Linking SwoopShieldExtension
+[25/29] Linking swoop-shield-compile
+[27/29] Compiling Swoop ActiveUserPingService.swift
+[27/29] Write Objects.LinkFileList
+[28/29] Linking Swoop
+Build complete! (165.49s)
+
+==> Assembling Swoop.app
+   app icon: AppIcon
+
+==> Assembling Swoop Shield
+   system extension: bundled but not activatable (needs Developer ID, APPLE_TEAM_ID and both profiles)
+   Safari App Group: Z94GSK7JA8.com.swoopkey.swoop.shieldZ94GSK7JA8
+
+==> Signing ([signing identity])
+--prepared:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/MacOS/swoop-resolver
+--validated:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/MacOS/swoop-resolver
+--prepared:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker1.appex
+--validated:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker1.appex
+--prepared:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker3.appex
+--validated:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker3.appex
+--prepared:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker5.appex
+--validated:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker5.appex
+--prepared:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker2.appex
+--validated:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker2.appex
+--prepared:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker4.appex
+--validated:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker4.appex
+--prepared:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker6.appex
+--validated:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker6.appex
+--prepared:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldPageCleaner.appex
+--validated:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldPageCleaner.appex
+/Users/runner/work/swoop/swoop/dist/Swoop.app: valid on disk
+/Users/runner/work/swoop/swoop/dist/Swoop.app: satisfies its Designated Requirement
+
+==> Notarising Swoop.app
+Conducting pre-submission checks for Swoop-notarise.zip and initiating connection to the Apple notary service...
+Submission ID received
+  id: 59c28d37-a3fc-466e-9484-65e5a5870343
+Successfully uploaded file
+  id: 59c28d37-a3fc-466e-9484-65e5a5870343
+  path: /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.waWxIKb9LC/Swoop-notarise.zip
+Waiting for processing to complete. Wait timeout is set to 1800.0 second(s).
+
+Current status: In Progress...
+Current status: In Progress....
+Current status: In Progress.....
+Current status: Accepted......Processing complete
+  id: 59c28d37-a3fc-466e-9484-65e5a5870343
+  status: Accepted
+Processing: /Users/runner/work/swoop/swoop/dist/Swoop.app
+Processing: /Users/runner/work/swoop/swoop/dist/Swoop.app
+The staple and validate action worked!
+
+==> Creating Swoop-0.2.7.dmg
+hdiutil: detach failed - No such file or directory
+hdiutil: convert failed - Resource temporarily unavailable
+hdiutil: verify: checksum of "/Users/runner/work/swoop/swoop/dist/Swoop-0.2.7.dmg" is VALID
+
+==> Notarising Swoop-0.2.7.dmg
+Conducting pre-submission checks for Swoop-0.2.7.dmg and initiating connection to the Apple notary service...
+Submission ID received
+  id: dfd8a93f-ec69-4ce6-b45a-627c4812bd78
+Successfully uploaded file
+  id: dfd8a93f-ec69-4ce6-b45a-627c4812bd78
+  path: /Users/runner/work/swoop/swoop/dist/Swoop-0.2.7.dmg
+Waiting for processing to complete. Wait timeout is set to 1800.0 second(s).
+
+Current status: In Progress...
+Current status: In Progress....
+Current status: In Progress.....
+Current status: Accepted......Processing complete
+  id: dfd8a93f-ec69-4ce6-b45a-627c4812bd78
+  status: Accepted
+Processing: /Users/runner/work/swoop/swoop/dist/Swoop-0.2.7.dmg
+Processing: /Users/runner/work/swoop/swoop/dist/Swoop-0.2.7.dmg
+The staple and validate action worked!
+/Users/runner/work/swoop/swoop/dist/Swoop.app: accepted
+source=Notarized Developer ID
+/Users/runner/work/swoop/swoop/dist/Swoop-0.2.7.dmg: accepted
+source=Notarized Developer ID
+
+==> Done
+App: /Users/runner/work/swoop/swoop/dist/Swoop.app ( 27M)
+DMG: /Users/runner/work/swoop/swoop/dist/Swoop-0.2.7.dmg ( 12M)
+6fe46cb3a24b3ad41f5dcaf6ef7cef8317e83db6a694dd4f9942108f4428d970  /Users/runner/work/swoop/swoop/dist/Swoop-0.2.7.dmg
+
+==> Check the bundle
+--prepared:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/MacOS/swoop-resolver
+--validated:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/MacOS/swoop-resolver
+--prepared:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker1.appex
+--validated:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker1.appex
+--prepared:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker3.appex
+--validated:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker3.appex
+--prepared:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker5.appex
+--validated:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker5.appex
+--prepared:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker2.appex
+--validated:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker2.appex
+--prepared:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker4.appex
+--validated:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker4.appex
+--prepared:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker6.appex
+--validated:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldBlocker6.appex
+--prepared:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldPageCleaner.appex
+--validated:/Users/runner/work/swoop/swoop/dist/Swoop.app/Contents/PlugIns/SwoopShieldPageCleaner.appex
+dist/Swoop.app: valid on disk
+dist/Swoop.app: satisfies its Designated Requirement
+architectures: x86_64 arm64
+minos: 13.0
+{
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "Swoop"
+  "CFBundleExecutable" => "Swoop"
+  "CFBundleIconFile" => "AppIcon"
+  "CFBundleIdentifier" => "com.swoopkey.swoop"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "Swoop"
+  "CFBundlePackageType" => "APPL"
+  "CFBundleShortVersionString" => "0.2.7"
+  "CFBundleVersion" => "31"
+  "LSApplicationCategoryType" => "public.app-category.productivity"
+  "LSMinimumSystemVersion" => "13.0"
+  "LSUIElement" => 1
+  "NSAppleEventsUsageDescription" => "Swoop uses System Events and Finder for commands you run: toggling dark mode, emptying the Trash, restarting, and managing login items."
+  "NSHighResolutionCapable" => 1
+  "NSHumanReadableCopyright" => "© 2026 DE NORONHA LTD. MIT Licence. swoopkey.com"
+  "NSSupportsAutomaticTermination" => 0
+  "NSSupportsSuddenTermination" => 0
+  "SwoopAppGroup" => "Z94GSK7JA8.com.swoopkey.swoop.shield"
+  "SwoopGoogleClientID" => "[redacted]"
+  "SwoopGoogleClientSecret" => "[redacted]"
+  "SwoopShieldMachService" => "Z94GSK7JA8.com.swoopkey.swoop.shield.xpc"
+  "SwoopTeamID" => "Z94GSK7JA8"
+}
+
+==> Swoop Shield
+{
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "Swoop Shield"
+  "CFBundleExecutable" => "com.swoopkey.swoop.shield"
+  "CFBundleIdentifier" => "com.swoopkey.swoop.shield"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "Swoop Shield"
+  "CFBundlePackageType" => "SYSX"
+  "CFBundleShortVersionString" => "0.2.7"
+  "CFBundleVersion" => "31"
+  "LSMinimumSystemVersion" => "13.0"
+  "NetworkExtension" => {
+    "NEMachServiceName" => "Z94GSK7JA8.com.swoopkey.swoop.shield.xpc"
+    "NEProviderClasses" => {
+      "com.apple.networkextension.dns-proxy" => "DNSProxyProvider"
+      "com.apple.networkextension.filter-data" => "FilterDataProvider"
+    }
+  }
+  "NSHumanReadableCopyright" => "© 2026 DE NORONHA LTD. MIT Licence."
+  "NSSystemExtensionUsageDescription" => "Swoop Shield blocks ads, trackers and malware for every app on this Mac by filtering DNS on-device."
+  "SwoopAppGroup" => "Z94GSK7JA8.com.swoopkey.swoop.shield"
+  "SwoopTeamID" => "Z94GSK7JA8"
+}
+swoop-resolver: x86_64 arm64
+com.swoopkey.swoop.shield: x86_64 arm64
+SwoopSafariBlocker: x86_64 arm64
+SwoopSafariWebExtension: x86_64 arm64
+app entitlements:
+{
+  "com.apple.security.application-groups" => [
+    0 => "Z94GSK7JA8.com.swoopkey.swoop.shield"
+  ]
+  "com.apple.security.automation.apple-events" => 1
+}
+system extension entitlements:
+{
+  "com.apple.security.app-sandbox" => 1
+}
+No provisioning profiles: Shield runs without the system extension
+Format Description: UDIF read-only compressed (zlib)
+Class Name: CUDIFDiskImage
+Checksum Type: CRC32
+Size Information:
+	CUDIFEncoding-bytes-total: 12334124
+	Total Empty Bytes: 7054336
+	Sector Count: 73414
+	Total Bytes: 37587968
+	CUDIFEncoding-bytes-wasted: 1070722
+	Total Non-Empty Bytes: 30533632
+	Compressed Ratio: 0.36887115165336376
+	CUDIFEncoding-bytes-in-use: 11263402
+dist/Swoop.app: accepted
+source=Notarized Developer ID
+origin=[signing identity]

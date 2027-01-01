@@ -1,0 +1,634 @@
+Building for debugging...
+[0/4] Write sources
+[3/4] Write swift-version--79AA4F9932D1E87A.txt
+[5/36] Compiling ShieldCore DomainIndex.swift
+[6/36] Compiling ShieldCore DomainMatcher.swift
+[7/36] Compiling ShieldCore EncryptedDNSPolicy.swift
+[8/36] Compiling ShieldCore FilterListCatalog.swift
+[9/36] Compiling ShieldCore FilterRule.swift
+[10/40] Emitting module ShieldCore
+[11/44] Compiling ShieldCore BloomFilter.swift
+[12/44] Compiling ShieldCore BrowserRuleCompiler.swift
+[13/44] Compiling ShieldCore CNAMEUncloaker.swift
+[14/44] Compiling ShieldCore DNSMessage.swift
+[15/44] Compiling ShieldCore Domain.swift
+[21/44] Compiling ShieldCore ListIntegrity.swift
+[22/44] Compiling ShieldCore LocalResolver.swift
+[23/44] Compiling ShieldCore PaxCompatibility.swift
+[24/44] Compiling ShieldCore RuleParser.swift
+[25/44] Compiling ShieldCore SHA256.swift
+[31/44] Emitting module SwoopCore
+[37/44] Compiling ShieldCore SafariConverter.swift
+[38/44] Compiling ShieldCore ShieldCompiler.swift
+[39/44] Compiling ShieldCore ShieldEngine.swift
+[40/44] Compiling ShieldCore ShieldXPCProtocol.swift
+[45/75] Compiling Swoop ActiveUserPingService.swift
+[46/75] Compiling Swoop AppDelegate.swift
+[47/75] Compiling Swoop BackgroundKeeper.swift
+[48/75] Compiling Swoop Design.swift
+[49/75] Compiling Swoop MenuBarMonitor.swift
+[50/75] Compiling Swoop Onboarding.swift
+[51/75] Compiling Swoop PostUpdate.swift
+[52/75] Compiling Swoop Prefs.swift
+[53/75] Compiling Swoop ScreenshotRenderer.swift
+[54/75] Compiling Swoop SettingsView.swift
+[55/84] Compiling Swoop LauncherModel.swift
+[56/84] Compiling Swoop LauncherView.swift
+[57/84] Compiling Swoop Providers.swift
+[58/84] Compiling Swoop PaxDetector.swift
+[59/84] Compiling Swoop ShieldCommands.swift
+[60/84] Compiling Swoop ShieldController.swift
+[61/84] Compiling Swoop ShieldListManager.swift
+[62/84] Compiling Swoop ShieldView.swift
+[63/84] Compiling Swoop main.swift
+[64/84] Compiling Swoop Actions.swift
+[65/84] Compiling Swoop Clipboard.swift
+[66/84] Compiling Swoop ScriptCommands.swift
+[67/84] Compiling Swoop SnippetEngine.swift
+[68/84] Compiling Swoop SystemActions.swift
+[69/84] Compiling Swoop WindowManager.swift
+[70/84] Compiling Swoop HotKeyCenter.swift
+[71/84] Compiling Swoop HotkeyRecorder.swift
+[72/84] Compiling Swoop Commands.swift
+[73/84] Compiling Swoop LauncherController.swift
+[74/84] Emitting module Swoop
+[75/84] Compiling Swoop Storage.swift
+[76/84] Compiling Swoop Updater.swift
+[77/84] Compiling Swoop Background.swift
+[78/84] Compiling Swoop CleanerViews.swift
+[79/84] Compiling Swoop CleanerViews2.swift
+[80/84] Compiling Swoop CleanerWindow.swift
+[81/84] Compiling Swoop FileRemover.swift
+[82/84] Compiling Swoop Scanners.swift
+[83/84] Compiling Swoop SystemScanners.swift
+[84/84] Compiling Swoop CloudProviders.swift
+Build of target: 'Swoop' complete! (83.39s)
+[0/1] Planning build
+Building for debugging...
+[0/2] Write sources
+[1/2] Write swift-version--79AA4F9932D1E87A.txt
+[3/6] Compiling SwoopShieldExtension FilterDataProvider.swift
+[4/6] Compiling SwoopShieldExtension ShieldExtension.swift
+[5/7] Emitting module SwoopShieldExtension
+[6/7] Compiling SwoopShieldExtension DNSProxyProvider.swift
+[7/7] Compiling SwoopShieldExtension main.swift
+Build of target: 'SwoopShieldExtension' complete! (1.99s)
+Building for debugging...
+[0/2] Write sources
+[1/2] Write swift-version--79AA4F9932D1E87A.txt
+[3/4] Emitting module SwoopSafariBlocker
+[4/4] Compiling SwoopSafariBlocker main.swift
+Build of target: 'SwoopSafariBlocker' complete! (1.10s)
+Building for debugging...
+[0/2] Write sources
+[1/2] Write swift-version--79AA4F9932D1E87A.txt
+[3/4] Emitting module SwoopSafariWebExtension
+[4/4] Compiling SwoopSafariWebExtension main.swift
+Build of target: 'SwoopSafariWebExtension' complete! (1.36s)
+Building for debugging...
+[0/2] Write sources
+[1/2] Write swift-version--79AA4F9932D1E87A.txt
+[3/4] Emitting module swoop_resolver
+[4/4] Compiling swoop_resolver main.swift
+Build of target: 'swoop-resolver' complete! (2.40s)
+Building for debugging...
+[0/2] Write sources
+[1/2] Write swift-version--79AA4F9932D1E87A.txt
+[3/4] Emitting module swoop_shield_compile
+[4/4] Compiling swoop_shield_compile main.swift
+Build of target: 'swoop-shield-compile' complete! (1.49s)
+Building for debugging...
+[0/25] Write swoop-shield-compile-entitlement.plist
+[0/25] Write swoop-resolver-entitlement.plist
+[0/25] Write SwoopShieldExtension-entitlement.plist
+[2/25] Write SwoopSafariWebExtension-entitlement.plist
+[4/25] Write Swoop-entitlement.plist
+[5/25] Write SwoopSafariBlocker-entitlement.plist
+[6/25] Write swift-version--79AA4F9932D1E87A.txt
+[7/25] Write Objects.LinkFileList
+[13/25] Linking SwoopSafariBlocker
+[14/25] Linking SwoopSafariWebExtension
+[15/25] Applying SwoopSafariBlocker
+[16/25] Applying SwoopSafariWebExtension
+[17/25] Linking swoop-resolver
+[18/25] Linking swoop-shield-compile
+[19/25] Applying swoop-resolver
+[20/25] Applying swoop-shield-compile
+[21/25] Linking SwoopShieldExtension
+[22/25] Applying SwoopShieldExtension
+[23/25] Linking Swoop
+[24/25] Applying Swoop
+Build complete! (4.97s)
+[0/1] Planning build
+Building for debugging...
+[0/6] Write sources
+[0/7] /Users/runner/work/swoop/swoop/.build/x86_64-apple-macosx/debug/SwoopPackageTests.derived/runner.swift
+[3/21] Write sources
+[4/21] Write swift-version--79AA4F9932D1E87A.txt
+[6/16] Compiling ShieldCoreTests ParserTests.swift
+[7/17] Compiling SwoopCoreTests PaxProtectionTests.swift
+[8/17] Emitting module SwoopCoreTests
+[9/17] Compiling SwoopCoreTests ActiveUserPingTests.swift
+[10/17] Compiling SwoopCoreTests CoreTests.swift
+[11/17] Compiling SwoopCoreTests V026Tests.swift
+[12/18] Compiling ShieldCoreTests MatcherTests.swift
+[13/18] Emitting module ShieldCoreTests
+[14/18] Compiling ShieldCoreTests BrowserAndEngineTests.swift
+[15/18] Compiling ShieldCoreTests PaxCompatibilityTests.swift
+[16/18] Compiling SwoopCoreTests V027Tests.swift
+[17/20] Emitting module SwoopPackageTests
+[18/20] Compiling SwoopPackageTests runner.swift
+[18/20] Write Objects.LinkFileList
+[19/20] Linking SwoopPackageTests
+Build complete! (40.94s)
+Test Suite 'All tests' started at 2027-01-01 17:07:18.640.
+Test Suite 'SwoopPackageTests.xctest' started at 2027-01-01 17:07:18.642.
+Test Suite 'ActiveUserPingTests' started at 2027-01-01 17:07:18.642.
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testAtMostOncePerDay]' started.
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testAtMostOncePerDay]' passed (0.009 seconds).
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testDayKeyIsUTC]' started.
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testDayKeyIsUTC]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testDefaultIsOn]' started.
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testDefaultIsOn]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testDueOnlyWhenOnAndNotYetToday]' started.
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testDueOnlyWhenOnAndNotYetToday]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testFailureIsRetried]' started.
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testFailureIsRetried]' passed (0.002 seconds).
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testNoOverlappingRequests]' started.
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testNoOverlappingRequests]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testNoPingWhenOff]' started.
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testNoPingWhenOff]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testRequestCarriesNothingIdentifying]' started.
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testRequestCarriesNothingIdentifying]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testSwitchedOffMidFlightRecordsNothing]' started.
+Test Case '-[SwoopCoreTests.ActiveUserPingTests testSwitchedOffMidFlightRecordsNothing]' passed (0.000 seconds).
+Test Suite 'ActiveUserPingTests' passed at 2027-01-01 17:07:18.657.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.013 (0.014) seconds
+Test Suite 'AppUpdateTests' started at 2027-01-01 17:07:18.657.
+Test Case '-[SwoopCoreTests.AppUpdateTests testAssetSelection]' started.
+Test Case '-[SwoopCoreTests.AppUpdateTests testAssetSelection]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.AppUpdateTests testCheckRequestIsAnonymous]' started.
+Test Case '-[SwoopCoreTests.AppUpdateTests testCheckRequestIsAnonymous]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.AppUpdateTests testDecisionInstallsOnlyWhenEverythingAllows]' started.
+Test Case '-[SwoopCoreTests.AppUpdateTests testDecisionInstallsOnlyWhenEverythingAllows]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.AppUpdateTests testDecisionOffersInsteadOfInstalling]' started.
+Test Case '-[SwoopCoreTests.AppUpdateTests testDecisionOffersInsteadOfInstalling]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.AppUpdateTests testDecodesGitHubJSON]' started.
+Test Case '-[SwoopCoreTests.AppUpdateTests testDecodesGitHubJSON]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.AppUpdateTests testInstallLocation]' started.
+Test Case '-[SwoopCoreTests.AppUpdateTests testInstallLocation]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.AppUpdateTests testNotifyOncePerVersionUnlessAsked]' started.
+Test Case '-[SwoopCoreTests.AppUpdateTests testNotifyOncePerVersionUnlessAsked]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.AppUpdateTests testReleaseVersionIgnoresHeartbeatDraftsAndPrereleases]' started.
+Test Case '-[SwoopCoreTests.AppUpdateTests testReleaseVersionIgnoresHeartbeatDraftsAndPrereleases]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.AppUpdateTests testSchedule]' started.
+Test Case '-[SwoopCoreTests.AppUpdateTests testSchedule]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.AppUpdateTests testVerification]' started.
+Test Case '-[SwoopCoreTests.AppUpdateTests testVerification]' passed (0.000 seconds).
+Test Suite 'AppUpdateTests' passed at 2027-01-01 17:07:18.664.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
+Test Suite 'BackgroundHealthTests' started at 2027-01-01 17:07:18.664.
+Test Case '-[SwoopCoreTests.BackgroundHealthTests testAdoptsSystemSetting]' started.
+Test Case '-[SwoopCoreTests.BackgroundHealthTests testAdoptsSystemSetting]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.BackgroundHealthTests testApprovalNeeded]' started.
+Test Case '-[SwoopCoreTests.BackgroundHealthTests testApprovalNeeded]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.BackgroundHealthTests testHealthy]' started.
+Test Case '-[SwoopCoreTests.BackgroundHealthTests testHealthy]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.BackgroundHealthTests testHotkeyMissingIsReregistered]' started.
+Test Case '-[SwoopCoreTests.BackgroundHealthTests testHotkeyMissingIsReregistered]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.BackgroundHealthTests testLoginLaunchDetection]' started.
+Test Case '-[SwoopCoreTests.BackgroundHealthTests testLoginLaunchDetection]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.BackgroundHealthTests testMenuBarMigrationTurnsItOffOnce]' started.
+Test Case '-[SwoopCoreTests.BackgroundHealthTests testMenuBarMigrationTurnsItOffOnce]' passed (0.008 seconds).
+Test Case '-[SwoopCoreTests.BackgroundHealthTests testOffIsHealthyWhenHotkeyWorks]' started.
+Test Case '-[SwoopCoreTests.BackgroundHealthTests testOffIsHealthyWhenHotkeyWorks]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.BackgroundHealthTests testRegistersWhenWantedButNotRegistered]' started.
+Test Case '-[SwoopCoreTests.BackgroundHealthTests testRegistersWhenWantedButNotRegistered]' passed (0.000 seconds).
+Test Suite 'BackgroundHealthTests' passed at 2027-01-01 17:07:18.675.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.010 (0.011) seconds
+Test Suite 'CNAMETests' started at 2027-01-01 17:07:18.675.
+Test Case '-[ShieldCoreTests.CNAMETests testAllowedAliasStopsTheWalk]' started.
+Test Case '-[ShieldCoreTests.CNAMETests testAllowedAliasStopsTheWalk]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.CNAMETests testBuiltInTrackersOnlyAcrossSites]' started.
+Test Case '-[ShieldCoreTests.CNAMETests testBuiltInTrackersOnlyAcrossSites]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.CNAMETests testChainFromWireResponse]' started.
+Test Case '-[ShieldCoreTests.CNAMETests testChainFromWireResponse]' passed (0.002 seconds).
+Test Case '-[ShieldCoreTests.CNAMETests testCloakedTrackerIsBlocked]' started.
+Test Case '-[ShieldCoreTests.CNAMETests testCloakedTrackerIsBlocked]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.CNAMETests testExplicitAllowOfQueryWins]' started.
+Test Case '-[ShieldCoreTests.CNAMETests testExplicitAllowOfQueryWins]' passed (0.002 seconds).
+Test Case '-[ShieldCoreTests.CNAMETests testLoopAndLengthLimits]' started.
+Test Case '-[ShieldCoreTests.CNAMETests testLoopAndLengthLimits]' passed (0.001 seconds).
+Test Suite 'CNAMETests' passed at 2027-01-01 17:07:18.683.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Suite 'CalculatorTests' started at 2027-01-01 17:07:18.683.
+Test Case '-[SwoopCoreTests.CalculatorTests testArithmetic]' started.
+Test Case '-[SwoopCoreTests.CalculatorTests testArithmetic]' passed (0.002 seconds).
+Test Case '-[SwoopCoreTests.CalculatorTests testDisplay]' started.
+Test Case '-[SwoopCoreTests.CalculatorTests testDisplay]' passed (0.002 seconds).
+Test Case '-[SwoopCoreTests.CalculatorTests testFunctionsAndConstants]' started.
+Test Case '-[SwoopCoreTests.CalculatorTests testFunctionsAndConstants]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.CalculatorTests testNotACalculation]' started.
+Test Case '-[SwoopCoreTests.CalculatorTests testNotACalculation]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.CalculatorTests testUnitConversions]' started.
+Test Case '-[SwoopCoreTests.CalculatorTests testUnitConversions]' passed (0.001 seconds).
+Test Suite 'CalculatorTests' passed at 2027-01-01 17:07:18.689.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
+Test Suite 'ClipboardFullTextTests' started at 2027-01-01 17:07:18.689.
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testBudgetDropsOldestButKeepsNewest]' started.
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testBudgetDropsOldestButKeepsNewest]' passed (0.064 seconds).
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testDuplicateBigTextMovesUpAndDropsOldFile]' started.
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testDuplicateBigTextMovesUpAndDropsOldFile]' passed (0.017 seconds).
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testLongTextIsStoredInFullWithoutTruncation]' started.
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testLongTextIsStoredInFullWithoutTruncation]' passed (0.384 seconds).
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testOldHistoryDecodesAndExternalizes]' started.
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testOldHistoryDecodesAndExternalizes]' passed (0.006 seconds).
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testOverCapIsSkippedNotCut]' started.
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testOverCapIsSkippedNotCut]' passed (0.002 seconds).
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testRoundTripKeepsNewFields]' started.
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testRoundTripKeepsNewFields]' passed (0.005 seconds).
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testSearchFindsBigTextByPreview]' started.
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testSearchFindsBigTextByPreview]' passed (0.004 seconds).
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testSmallTextStaysInline]' started.
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testSmallTextStaysInline]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testTenMegabyteTextIsKept]' started.
+Test Case '-[SwoopCoreTests.ClipboardFullTextTests testTenMegabyteTextIsKept]' passed (1.206 seconds).
+Test Suite 'ClipboardFullTextTests' passed at 2027-01-01 17:07:20.380.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 1.690 (1.691) seconds
+Test Suite 'CloudTests' started at 2027-01-01 17:07:20.380.
+Test Case '-[SwoopCoreTests.CloudTests testAuthURLAndRedirect]' started.
+Test Case '-[SwoopCoreTests.CloudTests testAuthURLAndRedirect]' passed (0.002 seconds).
+Test Case '-[SwoopCoreTests.CloudTests testDriveParsing]' started.
+Test Case '-[SwoopCoreTests.CloudTests testDriveParsing]' passed (0.005 seconds).
+Test Case '-[SwoopCoreTests.CloudTests testSHA256AndPKCE]' started.
+Test Case '-[SwoopCoreTests.CloudTests testSHA256AndPKCE]' passed (0.002 seconds).
+Test Case '-[SwoopCoreTests.CloudTests testTokenParse]' started.
+Test Case '-[SwoopCoreTests.CloudTests testTokenParse]' passed (0.001 seconds).
+Test Suite 'CloudTests' passed at 2027-01-01 17:07:20.390.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.009 (0.010) seconds
+Test Suite 'CompilerTests' started at 2027-01-01 17:07:20.390.
+Test Case '-[ShieldCoreTests.CompilerTests testCatalogIsConsistent]' started.
+Test Case '-[ShieldCoreTests.CompilerTests testCatalogIsConsistent]' passed (0.003 seconds).
+Test Case '-[ShieldCoreTests.CompilerTests testEndToEnd]' started.
+Test Case '-[ShieldCoreTests.CompilerTests testEndToEnd]' passed (0.012 seconds).
+Test Case '-[ShieldCoreTests.CompilerTests testProfileBuilder]' started.
+Test Case '-[ShieldCoreTests.CompilerTests testProfileBuilder]' passed (0.001 seconds).
+Test Suite 'CompilerTests' passed at 2027-01-01 17:07:20.406.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.016 (0.016) seconds
+Test Suite 'CosmeticCompilerTests' started at 2027-01-01 17:07:20.406.
+Test Case '-[ShieldCoreTests.CosmeticCompilerTests testBundle]' started.
+Test Case '-[ShieldCoreTests.CosmeticCompilerTests testBundle]' passed (0.002 seconds).
+Test Suite 'CosmeticCompilerTests' passed at 2027-01-01 17:07:20.408.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'CryptoTests' started at 2027-01-01 17:07:20.408.
+Test Case '-[ShieldCoreTests.CryptoTests testBloomFilter]' started.
+Test Case '-[ShieldCoreTests.CryptoTests testBloomFilter]' passed (0.359 seconds).
+Test Case '-[ShieldCoreTests.CryptoTests testIncrementalEqualsOneShot]' started.
+Test Case '-[ShieldCoreTests.CryptoTests testIncrementalEqualsOneShot]' passed (0.003 seconds).
+Test Case '-[ShieldCoreTests.CryptoTests testSHA256Vectors]' started.
+Test Case '-[ShieldCoreTests.CryptoTests testSHA256Vectors]' passed (1.507 seconds).
+Test Suite 'CryptoTests' passed at 2027-01-01 17:07:22.278.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1.869 (1.870) seconds
+Test Suite 'DNRTests' started at 2027-01-01 17:07:22.278.
+Test Case '-[ShieldCoreTests.DNRTests testGroupingAndPriorities]' started.
+Test Case '-[ShieldCoreTests.DNRTests testGroupingAndPriorities]' passed (0.284 seconds).
+Test Suite 'DNRTests' passed at 2027-01-01 17:07:22.563.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.284 (0.284) seconds
+Test Suite 'DNSMessageTests' started at 2027-01-01 17:07:22.563.
+Test Case '-[ShieldCoreTests.DNSMessageTests testAddressResponseAndHTTPSAlias]' started.
+Test Case '-[ShieldCoreTests.DNSMessageTests testAddressResponseAndHTTPSAlias]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.DNSMessageTests testBlockedResponses]' started.
+Test Case '-[ShieldCoreTests.DNSMessageTests testBlockedResponses]' passed (0.002 seconds).
+Test Case '-[ShieldCoreTests.DNSMessageTests testMalformedInputIsRejected]' started.
+Test Case '-[ShieldCoreTests.DNSMessageTests testMalformedInputIsRejected]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.DNSMessageTests testQueryRoundTrip]' started.
+Test Case '-[ShieldCoreTests.DNSMessageTests testQueryRoundTrip]' passed (0.001 seconds).
+Test Suite 'DNSMessageTests' passed at 2027-01-01 17:07:22.567.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'DomainIndexTests' started at 2027-01-01 17:07:22.567.
+Test Case '-[ShieldCoreTests.DomainIndexTests testBadfilterDisablesRule]' started.
+Test Case '-[ShieldCoreTests.DomainIndexTests testBadfilterDisablesRule]' passed (0.003 seconds).
+Test Case '-[ShieldCoreTests.DomainIndexTests testComplexRules]' started.
+Test Case '-[ShieldCoreTests.DomainIndexTests testComplexRules]' passed (0.004 seconds).
+Test Case '-[ShieldCoreTests.DomainIndexTests testMatchesNaiveSetOnRandomData]' started.
+Test Case '-[ShieldCoreTests.DomainIndexTests testMatchesNaiveSetOnRandomData]' passed (1.024 seconds).
+Test Case '-[ShieldCoreTests.DomainIndexTests testRoundTripAndHeader]' started.
+Test Case '-[ShieldCoreTests.DomainIndexTests testRoundTripAndHeader]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.DomainIndexTests testSubtreeExactAndAttribution]' started.
+Test Case '-[ShieldCoreTests.DomainIndexTests testSubtreeExactAndAttribution]' passed (0.003 seconds).
+Test Case '-[ShieldCoreTests.DomainIndexTests testTamperAndGarbageAreRejected]' started.
+Test Case '-[ShieldCoreTests.DomainIndexTests testTamperAndGarbageAreRejected]' passed (0.002 seconds).
+Test Suite 'DomainIndexTests' passed at 2027-01-01 17:07:23.604.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1.036 (1.037) seconds
+Test Suite 'DomainMatcherTests' started at 2027-01-01 17:07:23.605.
+Test Case '-[ShieldCoreTests.DomainMatcherTests testNoListsStillAppliesUserRules]' started.
+Test Case '-[ShieldCoreTests.DomainMatcherTests testNoListsStillAppliesUserRules]' passed (0.002 seconds).
+Test Case '-[ShieldCoreTests.DomainMatcherTests testPrecedence]' started.
+Test Case '-[ShieldCoreTests.DomainMatcherTests testPrecedence]' passed (0.006 seconds).
+Test Case '-[ShieldCoreTests.DomainMatcherTests testWildcardExceptionsAndCustomRegex]' started.
+Test Case '-[ShieldCoreTests.DomainMatcherTests testWildcardExceptionsAndCustomRegex]' passed (0.003 seconds).
+Test Suite 'DomainMatcherTests' passed at 2027-01-01 17:07:23.615.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.010 (0.011) seconds
+Test Suite 'DomainTests' started at 2027-01-01 17:07:23.616.
+Test Case '-[ShieldCoreTests.DomainTests testGlob]' started.
+Test Case '-[ShieldCoreTests.DomainTests testGlob]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.DomainTests testIPAddresses]' started.
+Test Case '-[ShieldCoreTests.DomainTests testIPAddresses]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.DomainTests testNormalize]' started.
+Test Case '-[ShieldCoreTests.DomainTests testNormalize]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.DomainTests testRegistrableDomainAndHosts]' started.
+Test Case '-[ShieldCoreTests.DomainTests testRegistrableDomainAndHosts]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.DomainTests testSuffixesAndSubdomain]' started.
+Test Case '-[ShieldCoreTests.DomainTests testSuffixesAndSubdomain]' passed (0.000 seconds).
+Test Suite 'DomainTests' passed at 2027-01-01 17:07:23.620.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'FuzzyMatcherTests' started at 2027-01-01 17:07:23.620.
+Test Case '-[SwoopCoreTests.FuzzyMatcherTests testBestScoreAcrossFields]' started.
+Test Case '-[SwoopCoreTests.FuzzyMatcherTests testBestScoreAcrossFields]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.FuzzyMatcherTests testCaseAndDiacriticInsensitive]' started.
+Test Case '-[SwoopCoreTests.FuzzyMatcherTests testCaseAndDiacriticInsensitive]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.FuzzyMatcherTests testEmptyQueryMatchesEverything]' started.
+Test Case '-[SwoopCoreTests.FuzzyMatcherTests testEmptyQueryMatchesEverything]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.FuzzyMatcherTests testExactBeatsLonger]' started.
+Test Case '-[SwoopCoreTests.FuzzyMatcherTests testExactBeatsLonger]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.FuzzyMatcherTests testPrefixBeatsScattered]' started.
+Test Case '-[SwoopCoreTests.FuzzyMatcherTests testPrefixBeatsScattered]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.FuzzyMatcherTests testSubsequenceRequired]' started.
+Test Case '-[SwoopCoreTests.FuzzyMatcherTests testSubsequenceRequired]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.FuzzyMatcherTests testWordStartsAndAcronyms]' started.
+Test Case '-[SwoopCoreTests.FuzzyMatcherTests testWordStartsAndAcronyms]' passed (0.001 seconds).
+Test Suite 'FuzzyMatcherTests' passed at 2027-01-01 17:07:23.625.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+Test Suite 'InsightTests' started at 2027-01-01 17:07:23.625.
+Test Case '-[SwoopCoreTests.InsightTests testAppcastAndCask]' started.
+Test Case '-[SwoopCoreTests.InsightTests testAppcastAndCask]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.InsightTests testBatteryParse]' started.
+Test Case '-[SwoopCoreTests.InsightTests testBatteryParse]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.InsightTests testEmojiCatalog]' started.
+Test Case '-[SwoopCoreTests.InsightTests testEmojiCatalog]' passed (0.087 seconds).
+Test Case '-[SwoopCoreTests.InsightTests testMaintenanceCatalog]' started.
+Test Case '-[SwoopCoreTests.InsightTests testMaintenanceCatalog]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.InsightTests testPersistenceAnalyzer]' started.
+Test Case '-[SwoopCoreTests.InsightTests testPersistenceAnalyzer]' passed (0.002 seconds).
+Test Case '-[SwoopCoreTests.InsightTests testRemovalLogAndSchedule]' started.
+Test Case '-[SwoopCoreTests.InsightTests testRemovalLogAndSchedule]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.InsightTests testTreemapCoversAreaWithoutOverlap]' started.
+Test Case '-[SwoopCoreTests.InsightTests testTreemapCoversAreaWithoutOverlap]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.InsightTests testVersions]' started.
+Test Case '-[SwoopCoreTests.InsightTests testVersions]' passed (0.001 seconds).
+Test Suite 'InsightTests' passed at 2027-01-01 17:07:23.721.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.095 (0.096) seconds
+Test Suite 'JunkRulesTests' started at 2027-01-01 17:07:23.722.
+Test Case '-[SwoopCoreTests.JunkRulesTests testBrokenDownloads]' started.
+Test Case '-[SwoopCoreTests.JunkRulesTests testBrokenDownloads]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.JunkRulesTests testCachesExcludeAppleBrowsersAndSwoop]' started.
+Test Case '-[SwoopCoreTests.JunkRulesTests testCachesExcludeAppleBrowsersAndSwoop]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.JunkRulesTests testClassifyAndExpand]' started.
+Test Case '-[SwoopCoreTests.JunkRulesTests testClassifyAndExpand]' passed (0.005 seconds).
+Test Case '-[SwoopCoreTests.JunkRulesTests testDefaults]' started.
+Test Case '-[SwoopCoreTests.JunkRulesTests testDefaults]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.JunkRulesTests testEveryRuleHasASafetyNote]' started.
+Test Case '-[SwoopCoreTests.JunkRulesTests testEveryRuleHasASafetyNote]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.JunkRulesTests testGlob]' started.
+Test Case '-[SwoopCoreTests.JunkRulesTests testGlob]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.JunkRulesTests testLanguageFiles]' started.
+Test Case '-[SwoopCoreTests.JunkRulesTests testLanguageFiles]' passed (0.001 seconds).
+Test Suite 'JunkRulesTests' passed at 2027-01-01 17:07:23.730.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
+Test Suite 'LeftoverTests' started at 2027-01-01 17:07:23.730.
+Test Case '-[SwoopCoreTests.LeftoverTests testBundleIDExtraction]' started.
+Test Case '-[SwoopCoreTests.LeftoverTests testBundleIDExtraction]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.LeftoverTests testBundleIDMatches]' started.
+Test Case '-[SwoopCoreTests.LeftoverTests testBundleIDMatches]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.LeftoverTests testNameMatchOnlyWhenDistinctive]' started.
+Test Case '-[SwoopCoreTests.LeftoverTests testNameMatchOnlyWhenDistinctive]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.LeftoverTests testNoFalsePositives]' started.
+Test Case '-[SwoopCoreTests.LeftoverTests testNoFalsePositives]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.LeftoverTests testOrphans]' started.
+Test Case '-[SwoopCoreTests.LeftoverTests testOrphans]' passed (0.001 seconds).
+Test Suite 'LeftoverTests' passed at 2027-01-01 17:07:23.734.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'ListIntegrityTests' started at 2027-01-01 17:07:23.734.
+Test Case '-[ShieldCoreTests.ListIntegrityTests testAcceptsAndRecords]' started.
+Test Case '-[ShieldCoreTests.ListIntegrityTests testAcceptsAndRecords]' passed (0.003 seconds).
+Test Case '-[ShieldCoreTests.ListIntegrityTests testRejections]' started.
+Test Case '-[ShieldCoreTests.ListIntegrityTests testRejections]' passed (0.006 seconds).
+Test Case '-[ShieldCoreTests.ListIntegrityTests testSignedManifest]' started.
+Test Case '-[ShieldCoreTests.ListIntegrityTests testSignedManifest]' passed (0.001 seconds).
+Test Suite 'ListIntegrityTests' passed at 2027-01-01 17:07:23.745.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.010 (0.010) seconds
+Test Suite 'LocalResolverTests' started at 2027-01-01 17:07:23.745.
+Test Case '-[ShieldCoreTests.LocalResolverTests testServerBlocksForwardsAndUncloaks]' started.
+Test Case '-[ShieldCoreTests.LocalResolverTests testServerBlocksForwardsAndUncloaks]' passed (0.019 seconds).
+Test Case '-[ShieldCoreTests.LocalResolverTests testUpstreamFailureGivesServfail]' started.
+Test Case '-[ShieldCoreTests.LocalResolverTests testUpstreamFailureGivesServfail]' passed (0.002 seconds).
+Test Suite 'LocalResolverTests' passed at 2027-01-01 17:07:23.765.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.020 (0.021) seconds
+Test Suite 'ModelTests' started at 2027-01-01 17:07:23.765.
+Test Case '-[SwoopCoreTests.ModelTests testBytes]' started.
+Test Case '-[SwoopCoreTests.ModelTests testBytes]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.ModelTests testClipboardHistoryDedupePinPrune]' started.
+Test Case '-[SwoopCoreTests.ModelTests testClipboardHistoryDedupePinPrune]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.ModelTests testClipboardPrivacy]' started.
+Test Case '-[SwoopCoreTests.ModelTests testClipboardPrivacy]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.ModelTests testDuplicates]' started.
+Test Case '-[SwoopCoreTests.ModelTests testDuplicates]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.ModelTests testFileKindAndFilter]' started.
+Test Case '-[SwoopCoreTests.ModelTests testFileKindAndFilter]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.ModelTests testLaunchctl]' started.
+Test Case '-[SwoopCoreTests.ModelTests testLaunchctl]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.ModelTests testRankerFrequencyAndFavourites]' started.
+Test Case '-[SwoopCoreTests.ModelTests testRankerFrequencyAndFavourites]' passed (0.000 seconds).
+Test Suite 'ModelTests' passed at 2027-01-01 17:07:23.770.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'PathSafetyTests' started at 2027-01-01 17:07:23.770.
+Test Case '-[SwoopCoreTests.PathSafetyTests testApplications]' started.
+Test Case '-[SwoopCoreTests.PathSafetyTests testApplications]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.PathSafetyTests testDotDotCannotEscape]' started.
+Test Case '-[SwoopCoreTests.PathSafetyTests testDotDotCannotEscape]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.PathSafetyTests testHomeRules]' started.
+Test Case '-[SwoopCoreTests.PathSafetyTests testHomeRules]' passed (0.002 seconds).
+Test Case '-[SwoopCoreTests.PathSafetyTests testSystemDenied]' started.
+Test Case '-[SwoopCoreTests.PathSafetyTests testSystemDenied]' passed (0.001 seconds).
+Test Suite 'PathSafetyTests' passed at 2027-01-01 17:07:23.776.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'PaxCompatibilityTests' started at 2027-01-01 17:07:23.776.
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testAnySingleSignalMeansPresent]' started.
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testAnySingleSignalMeansPresent]' passed (0.000 seconds).
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testBuiltInBrowserRulesNeverBlockPax]' started.
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testBuiltInBrowserRulesNeverBlockPax]' passed (0.007 seconds).
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testConfigRoundTripAndOldConfigs]' started.
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testConfigRoundTripAndOldConfigs]' passed (0.002 seconds).
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testEngineInPaxModeNeverBlocksPaxAndSkipsBypassBlocking]' started.
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testEngineInPaxModeNeverBlocksPaxAndSkipsBypassBlocking]' passed (0.005 seconds).
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testIdentifiers]' started.
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testIdentifiers]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testLayersAllowedNextToPax]' started.
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testLayersAllowedNextToPax]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testLocalDNSOwnership]' started.
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testLocalDNSOwnership]' passed (0.000 seconds).
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testNoSignalsMeansAbsent]' started.
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testNoSignalsMeansAbsent]' passed (0.000 seconds).
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testProtectedHostsAndIPs]' started.
+Test Case '-[ShieldCoreTests.PaxCompatibilityTests testProtectedHostsAndIPs]' passed (0.000 seconds).
+Test Suite 'PaxCompatibilityTests' passed at 2027-01-01 17:07:23.793.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.017 (0.018) seconds
+Test Suite 'PaxProtectionTests' started at 2027-01-01 17:07:23.793.
+Test Case '-[SwoopCoreTests.PaxProtectionTests testApps]' started.
+Test Case '-[SwoopCoreTests.PaxProtectionTests testApps]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.PaxProtectionTests testLaunchItemsProcessesProfiles]' started.
+Test Case '-[SwoopCoreTests.PaxProtectionTests testLaunchItemsProcessesProfiles]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.PaxProtectionTests testMaintenanceTasksDontTouchPax]' started.
+Test Case '-[SwoopCoreTests.PaxProtectionTests testMaintenanceTasksDontTouchPax]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.PaxProtectionTests testPathSafetyDeniesPaxBeforeApplicationsRule]' started.
+Test Case '-[SwoopCoreTests.PaxProtectionTests testPathSafetyDeniesPaxBeforeApplicationsRule]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.PaxProtectionTests testProtectedPaths]' started.
+Test Case '-[SwoopCoreTests.PaxProtectionTests testProtectedPaths]' passed (0.002 seconds).
+Test Case '-[SwoopCoreTests.PaxProtectionTests testSecurityCheckNeverFlagsPax]' started.
+Test Case '-[SwoopCoreTests.PaxProtectionTests testSecurityCheckNeverFlagsPax]' passed (0.001 seconds).
+Test Suite 'PaxProtectionTests' passed at 2027-01-01 17:07:23.798.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'PolicyAndEngineTests' started at 2027-01-01 17:07:23.798.
+Test Case '-[ShieldCoreTests.PolicyAndEngineTests testConfigCodable]' started.
+Test Case '-[ShieldCoreTests.PolicyAndEngineTests testConfigCodable]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.PolicyAndEngineTests testEncryptedDNSPolicy]' started.
+Test Case '-[ShieldCoreTests.PolicyAndEngineTests testEncryptedDNSPolicy]' passed (0.003 seconds).
+Test Case '-[ShieldCoreTests.PolicyAndEngineTests testEnginePausesAndPrecedence]' started.
+Test Case '-[ShieldCoreTests.PolicyAndEngineTests testEnginePausesAndPrecedence]' passed (0.005 seconds).
+Test Case '-[ShieldCoreTests.PolicyAndEngineTests testFlowVerdicts]' started.
+Test Case '-[ShieldCoreTests.PolicyAndEngineTests testFlowVerdicts]' passed (0.003 seconds).
+Test Case '-[ShieldCoreTests.PolicyAndEngineTests testHandleQueryProducesBlockedAnswer]' started.
+Test Case '-[ShieldCoreTests.PolicyAndEngineTests testHandleQueryProducesBlockedAnswer]' passed (0.002 seconds).
+Test Case '-[ShieldCoreTests.PolicyAndEngineTests testStatsCollector]' started.
+Test Case '-[ShieldCoreTests.PolicyAndEngineTests testStatsCollector]' passed (0.002 seconds).
+Test Suite 'PolicyAndEngineTests' passed at 2027-01-01 17:07:23.816.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.017 (0.018) seconds
+Test Suite 'PostUpdateCheckTests' started at 2027-01-01 17:07:23.816.
+Test Case '-[SwoopCoreTests.PostUpdateCheckTests testChosenHotkeyIsNeverOverridden]' started.
+Test Case '-[SwoopCoreTests.PostUpdateCheckTests testChosenHotkeyIsNeverOverridden]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.PostUpdateCheckTests testHealthyNeedsOnlyReregistering]' started.
+Test Case '-[SwoopCoreTests.PostUpdateCheckTests testHealthyNeedsOnlyReregistering]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.PostUpdateCheckTests testLoginItemAndBackground]' started.
+Test Case '-[SwoopCoreTests.PostUpdateCheckTests testLoginItemAndBackground]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.PostUpdateCheckTests testMissingHotkeyIsRestored]' started.
+Test Case '-[SwoopCoreTests.PostUpdateCheckTests testMissingHotkeyIsRestored]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.PostUpdateCheckTests testUpdateLaunchDetection]' started.
+Test Case '-[SwoopCoreTests.PostUpdateCheckTests testUpdateLaunchDetection]' passed (0.000 seconds).
+Test Suite 'PostUpdateCheckTests' passed at 2027-01-01 17:07:23.818.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'RuleParserTests' started at 2027-01-01 17:07:23.818.
+Test Case '-[ShieldCoreTests.RuleParserTests testABPHostRuleFeedsDNSAndBrowser]' started.
+Test Case '-[ShieldCoreTests.RuleParserTests testABPHostRuleFeedsDNSAndBrowser]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.RuleParserTests testBadfilter]' started.
+Test Case '-[ShieldCoreTests.RuleParserTests testBadfilter]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.RuleParserTests testBrowserOnlyModifiersStayOutOfDNS]' started.
+Test Case '-[ShieldCoreTests.RuleParserTests testBrowserOnlyModifiersStayOutOfDNS]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.RuleParserTests testCommentsAndMetadata]' started.
+Test Case '-[ShieldCoreTests.RuleParserTests testCommentsAndMetadata]' passed (0.000 seconds).
+Test Case '-[ShieldCoreTests.RuleParserTests testCosmeticRules]' started.
+Test Case '-[ShieldCoreTests.RuleParserTests testCosmeticRules]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.RuleParserTests testDNSModifiers]' started.
+Test Case '-[ShieldCoreTests.RuleParserTests testDNSModifiers]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.RuleParserTests testExceptionAndImportant]' started.
+Test Case '-[ShieldCoreTests.RuleParserTests testExceptionAndImportant]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.RuleParserTests testHostsSyntax]' started.
+Test Case '-[ShieldCoreTests.RuleParserTests testHostsSyntax]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.RuleParserTests testPathRulesStartingWithSlashAreNotRegex]' started.
+Test Case '-[ShieldCoreTests.RuleParserTests testPathRulesStartingWithSlashAreNotRegex]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.RuleParserTests testPlainDomainsAndWildcards]' started.
+Test Case '-[ShieldCoreTests.RuleParserTests testPlainDomainsAndWildcards]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.RuleParserTests testRegexDependsOnListKind]' started.
+Test Case '-[ShieldCoreTests.RuleParserTests testRegexDependsOnListKind]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.RuleParserTests testScriptletDialects]' started.
+Test Case '-[ShieldCoreTests.RuleParserTests testScriptletDialects]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.RuleParserTests testUnknownAndUnsupportedModifiers]' started.
+Test Case '-[ShieldCoreTests.RuleParserTests testUnknownAndUnsupportedModifiers]' passed (0.001 seconds).
+Test Case '-[ShieldCoreTests.RuleParserTests testUserRuleProblems]' started.
+Test Case '-[ShieldCoreTests.RuleParserTests testUserRuleProblems]' passed (0.001 seconds).
+Test Suite 'RuleParserTests' passed at 2027-01-01 17:07:23.831.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.012 (0.013) seconds
+Test Suite 'SafariConverterTests' started at 2027-01-01 17:07:23.831.
+Test Case '-[ShieldCoreTests.SafariConverterTests testCosmeticConversion]' started.
+Test Case '-[ShieldCoreTests.SafariConverterTests testCosmeticConversion]' passed (0.026 seconds).
+Test Case '-[ShieldCoreTests.SafariConverterTests testSplittingKeepsExceptionsInEveryChunk]' started.
+Test Case '-[ShieldCoreTests.SafariConverterTests testSplittingKeepsExceptionsInEveryChunk]' passed (0.004 seconds).
+Test Case '-[ShieldCoreTests.SafariConverterTests testTriggersAndActions]' started.
+Test Case '-[ShieldCoreTests.SafariConverterTests testTriggersAndActions]' passed (0.002 seconds).
+Test Case '-[ShieldCoreTests.SafariConverterTests testURLFilterConversion]' started.
+Test Case '-[ShieldCoreTests.SafariConverterTests testURLFilterConversion]' passed (0.002 seconds).
+Test Suite 'SafariConverterTests' passed at 2027-01-01 17:07:23.866.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.034 (0.035) seconds
+Test Suite 'ScriptAndLinkTests' started at 2027-01-01 17:07:23.866.
+Test Case '-[SwoopCoreTests.ScriptAndLinkTests testOtherCommentStylesAndRejects]' started.
+Test Case '-[SwoopCoreTests.ScriptAndLinkTests testOtherCommentStylesAndRejects]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.ScriptAndLinkTests testParseRaycastHeader]' started.
+Test Case '-[SwoopCoreTests.ScriptAndLinkTests testParseRaycastHeader]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.ScriptAndLinkTests testQuicklinks]' started.
+Test Case '-[SwoopCoreTests.ScriptAndLinkTests testQuicklinks]' passed (0.001 seconds).
+Test Suite 'ScriptAndLinkTests' passed at 2027-01-01 17:07:23.869.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'ScriptletArgTests' started at 2027-01-01 17:07:23.869.
+Test Case '-[ShieldCoreTests.ScriptletArgTests testBackslashesInRegexArgsSurvive]' started.
+Test Case '-[ShieldCoreTests.ScriptletArgTests testBackslashesInRegexArgsSurvive]' passed (0.001 seconds).
+Test Suite 'ScriptletArgTests' passed at 2027-01-01 17:07:23.870.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'SemVerTests' started at 2027-01-01 17:07:23.870.
+Test Case '-[SwoopCoreTests.SemVerTests testOrdering]' started.
+Test Case '-[SwoopCoreTests.SemVerTests testOrdering]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.SemVerTests testParse]' started.
+Test Case '-[SwoopCoreTests.SemVerTests testParse]' passed (0.001 seconds).
+Test Suite 'SemVerTests' passed at 2027-01-01 17:07:23.873.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'SnippetTests' started at 2027-01-01 17:07:23.873.
+Test Case '-[SwoopCoreTests.SnippetTests testCursor]' started.
+Test Case '-[SwoopCoreTests.SnippetTests testCursor]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.SnippetTests testMatcherResetsOnReturn]' started.
+Test Case '-[SwoopCoreTests.SnippetTests testMatcherResetsOnReturn]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.SnippetTests testMatcherSuffixAndBackspace]' started.
+Test Case '-[SwoopCoreTests.SnippetTests testMatcherSuffixAndBackspace]' passed (0.000 seconds).
+Test Case '-[SwoopCoreTests.SnippetTests testPlaceholders]' started.
+Test Case '-[SwoopCoreTests.SnippetTests testPlaceholders]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.SnippetTests testUnknownPlaceholderKept]' started.
+Test Case '-[SwoopCoreTests.SnippetTests testUnknownPlaceholderKept]' passed (0.000 seconds).
+Test Suite 'SnippetTests' passed at 2027-01-01 17:07:23.876.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'WindowAndHotkeyTests' started at 2027-01-01 17:07:23.876.
+Test Case '-[SwoopCoreTests.WindowAndHotkeyTests testDoubleTap]' started.
+Test Case '-[SwoopCoreTests.WindowAndHotkeyTests testDoubleTap]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.WindowAndHotkeyTests testLayouts]' started.
+Test Case '-[SwoopCoreTests.WindowAndHotkeyTests testLayouts]' passed (0.002 seconds).
+Test Case '-[SwoopCoreTests.WindowAndHotkeyTests testShortcutParsing]' started.
+Test Case '-[SwoopCoreTests.WindowAndHotkeyTests testShortcutParsing]' passed (0.001 seconds).
+Test Case '-[SwoopCoreTests.WindowAndHotkeyTests testTriggersAndConflicts]' started.
+Test Case '-[SwoopCoreTests.WindowAndHotkeyTests testTriggersAndConflicts]' passed (0.001 seconds).
+Test Suite 'WindowAndHotkeyTests' passed at 2027-01-01 17:07:23.882.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+Test Suite 'SwoopPackageTests.xctest' passed at 2027-01-01 17:07:23.882.
+	 Executed 179 tests, with 0 failures (0 unexpected) in 5.215 (5.240) seconds
+Test Suite 'All tests' passed at 2027-01-01 17:07:23.882.
+	 Executed 179 tests, with 0 failures (0 unexpected) in 5.215 (5.242) seconds
+◇ Test run started.
+↳ Testing Library Version: 124.4
+↳ Target Platform: x86_64-apple-macos14.0
+✔ Test run with 0 tests passed after 0.001 seconds.
+screenshots: 01-smart-scan.png (cacheDisplay)
+screenshots: 02-smart-scan-start.png (cacheDisplay)
+screenshots: 03-uninstaller.png (cacheDisplay)
+screenshots: 04-space-lens.png (cacheDisplay)
+screenshots: 05-clipboard-history.png (cacheDisplay)
+screenshots: 06-settings-general.png (cacheDisplay)
+screenshots: 07-settings-clipboard.png (cacheDisplay)
+screenshots: 08-settings-updates.png (cacheDisplay)
+screenshots: 09-post-update-fixit.png (cacheDisplay)
+screenshots: nav-junk.png (cacheDisplay)
+screenshots: nav-largeFiles.png (cacheDisplay)
+screenshots: nav-duplicates.png (cacheDisplay)
+screenshots: nav-loginItems.png (cacheDisplay)
+screenshots: nav-security.png (cacheDisplay)
+screenshots: nav-updates.png (cacheDisplay)
+screenshots: nav-maintenance.png (cacheDisplay)
+screenshots: nav-privacy.png (cacheDisplay)
+screenshots: nav-cloud.png (cacheDisplay)
+screenshots: nav-battery.png (cacheDisplay)
+screenshots: nav-restore.png (cacheDisplay)
+screenshots: 20 written to /Users/runner/work/_temp/shots; failed: []
